@@ -1805,7 +1805,7 @@ function shortDlg(){
   <p class="sm" id="slMsg" style="margin:10px 0 0">Link pendek nyimpen menu & harga saat ini. Kalau nanti ganti harga atau nambah menu, pencet "Perbarui" (nama link-nya ditambah angka). Dibikin lewat layanan gratis is.gd, tanpa server Kasirin.</p>
   <button class="btn ghost wide" data-close="1" style="margin-top:10px">Batal</button>`);
 }
-function jsonp(u){return new Promise((res,rej)=>{const cb='kz'+Date.now()+Math.floor(Math.random()*1e3),sc=document.createElement('script');const t=setTimeout(()=>{clean();rej(new Error('timeout'))},12000);
+function jsonp(u){return new Promise((res,rej)=>{const cb='kz'+Date.now()+Math.floor(Math.random()*1e3),sc=document.createElement('script');const t=setTimeout(()=>{clean();rej(new Error('timeout'))},7000);
   function clean(){clearTimeout(t);delete window[cb];sc.remove()}window[cb]=d=>{clean();res(d)};sc.onerror=()=>{clean();rej(new Error('net'))};sc.src=u+'&callback='+cb;document.head.appendChild(sc)})}
 async function makeShort(alias){
   const long=shopLong||shopUrl;let last='';
@@ -1831,8 +1831,12 @@ document.addEventListener('click',async e=>{
   if(b.id==='shortLink'){shortDlg();return}
   if(b.id==='slGo'){const a=slugA($('slA').value);$('slA').value=a;b.disabled=true;b.textContent='Lagi dibikin...';
     try{const r=await makeShort(a);S.store.short=r;save();renderKatalog();closeDlg();copy(r.u);toast('Link pendek jadi & tersalin: '+r.u.replace('https://',''))}
-    catch(er){b.disabled=false;b.textContent='Coba lagi';$('slMsg').innerHTML=er.taken?'<b style="color:var(--warn)">Nama itu udah dipakai orang.</b> Coba tambahin angka atau nama kota, misal '+esc(a)+'_jkt':'<b style="color:var(--warn)">Gagal bikin link</b> ('+esc(er.message)+'). Cek internet, atau pakai "Salin link bio" dulu.'}
+    catch(er){b.disabled=false;b.textContent='Coba lagi';if(er.taken){$('slMsg').innerHTML='<b style="color:var(--warn)">Nama itu udah dipakai orang.</b> Coba tambahin angka atau nama kota, misal '+esc(a)+'_jkt';return}
+      $('slMsg').innerHTML=`<b>Cara manual (30 detik):</b><br>1. Pencet tombol di bawah, is.gd kebuka di tab baru (kalau ada cek "Verify you are human", centang aja).<br>2. Salin link pendek yang muncul, balik ke sini, tempel.
+      <a class="btn alt wide" href="https://is.gd/create.php?url=${encodeURIComponent(shopLong||shopUrl)}&shorturl=${encodeURIComponent(a)}" target="_blank" rel="noopener" style="margin-top:8px">Buka is.gd</a>
+      <div class="field" style="margin-top:8px"><label for="slP">Tempel link pendek</label><input id="slP" placeholder="https://is.gd/${esc(a)}" autocapitalize="off"></div><button class="btn wide" id="slSave">Simpan link</button>`}
     return}
+  if(b.id==='slSave'){let u=$('slP').value.trim();if(!u){toast('Tempel link-nya dulu');return}if(!/^https?:\/\//.test(u))u='https://'+u;S.store.short={u,a:slugA($('slA').value),sig:menuSig()};save();renderKatalog();closeDlg();toast('Link pendek tersimpan');return}
   if(b.id==='camQris'){openCam(async u=>{S.store.qris=await shrinkUrl(u,700);save();renderKatalog();toast('QRIS tersimpan')},'sqr');return}
   if(b.id==='sendQris'){sendQris(0);return}
   if(b.id==='sendQris2'){sendQris(cart.reduce((a,c)=>a+c.q*prodOf(c.id).p,0));return}
