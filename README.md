@@ -33,11 +33,18 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 - **QRIS di kasir**: upload gambar QRIS, tunjukin ke pelanggan langsung dari layar kasir.
 - Mode gelap otomatis mengikuti setelan HP.
 
-## Halaman download
+## Link tetap (selalu versi terbaru)
 
-- Landing page: https://maliknazif123.github.io/Kasirin/download/
-- APK versi tes: https://github.com/Maliknazif123/Kasirin/releases/tag/android-tes
-- Kebijakan privasi (buat Play Store): https://maliknazif123.github.io/Kasirin/privacy/
+| Apa | URL |
+|---|---|
+| Halaman web (landing) | https://maliknazif123.github.io/Kasirin/download/ |
+| Buka aplikasi di browser | https://maliknazif123.github.io/Kasirin/ |
+| Download APK terbaru | https://github.com/Maliknazif123/Kasirin/releases/download/android-tes/kasirin-tes.apk |
+| Halaman rilis (APK + video) | https://github.com/Maliknazif123/Kasirin/releases/tag/android-tes |
+| Video demo tegak (Story/Reels) | https://maliknazif123.github.io/Kasirin/promo/video/kasirin-demo-9x16.mp4 |
+| Video demo landscape (YouTube) | https://maliknazif123.github.io/Kasirin/promo/video/kasirin-demo-16x9.mp4 |
+| Kebijakan privasi (Play Store) | https://maliknazif123.github.io/Kasirin/privacy/ |
+| Kode sumber | https://github.com/Maliknazif123/Kasirin |
 
 ## Aplikasi Android (Play Store)
 
