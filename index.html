@@ -388,6 +388,9 @@ main section:not(.hide)>*:nth-child(2){animation-delay:.04s}main section:not(.hi
 @media (prefers-reduced-motion:reduce){main section:not(.hide)>*{animation:none}}
 
 /* v15: lebih lega */
+body:has(#cart:not(.hide)) .toast{bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+.cart.mini{padding:10px 10px 10px 14px}.cbar{display:flex;align-items:center;gap:10px}.cbar .cinfo{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:48px;justify-content:center}.cbar .cinfo b{font-size:14px;color:var(--mut)}.cbar .tot{font-size:24px}.cbar .btn{padding:12px 18px;font-size:17px}
+.cart{max-height:min(56dvh,600px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .hint:empty{display:none}
 .hero{margin-top:6px}.hero svg{width:76px;height:72px}.bub{margin-bottom:8px}
 #deco{display:none!important}
@@ -722,12 +725,15 @@ function addCart(id,q=1,quiet){
   const c=cart.find(c=>c.id===id);if(c)c.q+=can;else cart.push({id,q:can});buzz(12);
   renderKasir();return can;
 }
+let cartOpen=false;
 function renderCart(){
-  const el=$('cart');if(!cart.length){el.classList.add('hide');return}
+  const el=$('cart');if(!cart.length){el.classList.add('hide');cartOpen=false;return}
   el.classList.remove('hide');
   const tot=cart.reduce((a,c)=>a+c.q*prodOf(c.id).p,0);
+  el.classList.toggle('mini',!cartOpen);
+  if(!cartOpen){const n=cart.reduce((a,c)=>a+c.q,0);el.innerHTML=`<div class="cbar"><button id="cartOpen" class="cinfo" aria-label="Buka keranjang"><b>🛒 ${n} barang ▴</b><span class="tot">${rp(tot)}</span></button><button class="btn" id="cartGo">Bayar ▸</button></div>`;return}
   const names=S.debts.map(d=>`<option value="${esc(d.n)}">`).join('');
-  el.innerHTML=`<div class="row"><b>Keranjang</b><button class="sm" id="clr" style="min-height:40px">Kosongkan</button></div>
+  el.innerHTML=`<div class="row"><b>Keranjang</b><span><button class="sm" id="clr" style="min-height:40px;margin-right:10px">Kosongkan</button><button class="chip" id="cartMin" aria-label="Kecilin keranjang">▾ Kecilin</button></span></div>
   ${cart.map(c=>{const p=prodOf(c.id);return `<div class="li"><span class="grow">${esc(p.n)}<br><span class="sm">${rp(p.p)}</span></span>
    <span class="stp"><button data-dec="${c.id}" aria-label="Kurangi">−</button><span>${c.q}</span><button data-inc="${c.id}" aria-label="Tambah">+</button></span></div>`}).join('')}
   <div class="row" style="margin-top:8px"><span class="sm">Total</span><span class="tot">${rp(tot)}</span></div>
@@ -1230,6 +1236,8 @@ document.addEventListener('click',e=>{
   if(d.pay){pay=d.pay;renderCart();return}
   if(d.cash){$('cash').value=d.cash;updKem();return}
   if(b.id==='pay'){checkout();return}
+  if(b.id==='cartOpen'||b.id==='cartGo'){cartOpen=true;renderCart();return}
+  if(b.id==='cartMin'){cartOpen=false;renderCart();return}
   if(b.id==='sayBtn'){handleSay();return}
   if(b.parentElement&&b.parentElement.id==='hints'){$('say').value=b.textContent;handleSay();return}
   if(d.sinc||d.sdec||d.res){const p=prodOf(d.sinc||d.sdec||d.res);p.s=Math.max(0,p.s+(d.sinc?1:d.res?10:-1));save();refresh();if(d.res)toast(`Stok ${p.n} jadi ${p.s}`);return}

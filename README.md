@@ -43,6 +43,8 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 | Halaman rilis (APK + video) | https://github.com/Maliknazif123/Kasirin/releases/tag/android-tes |
 | Video demo tegak (Story/Reels) | https://maliknazif123.github.io/Kasirin/promo/video/kasirin-demo-9x16.mp4 |
 | Video demo landscape (YouTube) | https://maliknazif123.github.io/Kasirin/promo/video/kasirin-demo-16x9.mp4 |
+| Video tutorial cara pakai (tegak) | https://maliknazif123.github.io/Kasirin/promo/video/kasirin-tutorial-9x16.mp4 |
+| Video tutorial cara pakai (landscape) | https://maliknazif123.github.io/Kasirin/promo/video/kasirin-tutorial-16x9.mp4 |
 | Kebijakan privasi (Play Store) | https://maliknazif123.github.io/Kasirin/privacy/ |
 | Kode sumber | https://github.com/Maliknazif123/Kasirin |
 
