@@ -33,6 +33,12 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 - **QRIS di kasir**: upload gambar QRIS, tunjukin ke pelanggan langsung dari layar kasir.
 - Mode gelap otomatis mengikuti setelan HP.
 
+## Halaman download
+
+- Landing page: https://maliknazif123.github.io/Kasirin/download/
+- APK versi tes: https://github.com/Maliknazif123/Kasirin/releases/tag/android-tes
+- Kebijakan privasi (buat Play Store): https://maliknazif123.github.io/Kasirin/privacy/
+
 ## Aplikasi Android (Play Store)
 
 Folder [`android/`](android/) berisi proyek Android Studio (Trusted Web Activity) buat build AAB ke Play Store. Panduan lengkap di [android/README.md](android/README.md). Bahan promosi dan teks Play Store ada di [promo/PROMOSI.md](promo/PROMOSI.md).

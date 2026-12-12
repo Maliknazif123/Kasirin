@@ -36,7 +36,7 @@ Kalau mau tes di HP sebelum upload, tambahin juga SHA-256 dari keystore kamu sen
 1. Daftar akun developer di https://play.google.com/console (bayar sekali, sekitar $25).
 2. **Create app** → nama "Kasirin - Kasir Gratis UMKM", bahasa Indonesia, Gratis.
 3. Isi Store listing pakai bahan di `promo/playstore/` dan teks di `promo/PROMOSI.md`.
-4. Isi Data safety: data disimpan di HP pengguna, tidak dikumpulkan server.
+4. Isi Data safety: data disimpan di HP pengguna, tidak dikumpulkan server. URL kebijakan privasi: https://maliknazif123.github.io/Kasirin/privacy/
 5. Akun pribadi baru: **tes tertutup minimal 12 tester selama 14 hari** (Testing → Closed testing), baru bisa ajukan Production.
 6. Tiap update kode Android: naikkan `versionCode` di `app/build.gradle`.
 
