@@ -4,12 +4,20 @@ Prototipe aplikasi kasir untuk UMKM anak muda: warung, kopi kekinian, thrift, ja
 
 Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 
+<p align="center"><img src="promo/01.png" width="15%"> <img src="promo/02.png" width="15%"> <img src="promo/03.png" width="15%"> <img src="promo/04.png" width="15%"> <img src="promo/05.png" width="15%"> <img src="promo/06.png" width="15%"></p>
+
 ## Fitur
 
 - **Video tutorial ala Story** (45 detik) dengan suara Momo, jadi nggak perlu banyak baca.
 - **Mulai gampang**: layar sambutan pilih jenis usaha (kopi, warung, makanan, thrift, jastip), mulai dari nol atau pakai data contoh, tur singkat bareng Momo, dan misi pertama ala game.
 - **Kasir cepat**: ketuk barang atau ketik/ngomong santai ("jual 2 kopsu sama roti, bayar qris"). Bayar Tunai (kembalian otomatis), QRIS, GoPay, DANA, atau Kasbon. Struk dikirim lewat WhatsApp atau dicetak ke printer thermal Bluetooth 58mm (ESC/POS lewat Web Bluetooth).
 - **Asisten AI Momo**: paham singkatan dan salah ketik, bisa jawab "minggu ini paling laku apa?", kasih ide promo dan caption. Kalau AI tidak tersedia, ada parser sederhana sebagai cadangan.
+- **Dashboard sapaan**: Momo nyapa pakai nama kamu, omzet, laba bersih, dan jumlah transaksi hari ini langsung kelihatan.
+- **Foto produk & scan barcode**: foto langsung dari kamera, scan barcode pakai kamera HP (BarcodeDetector) atau alat scanner USB/Bluetooth.
+- **Pengeluaran & laba bersih**: catat biaya (bisa lewat ketik santai: "keluar 20rb beli plastik"), laba bersih otomatis.
+- **Ekspor ke Excel** (.xlsx): ringkasan, transaksi, barang terjual, pengeluaran, stok. Cocok buat pengajuan KUR.
+- **Status Lunas / Belum lunas** di riwayat transaksi.
+- **Suara "cring", getar, mode ringkas, tema musiman** (17-an, Ramadan, Lebaran, akhir tahun).
 - **Stok otomatis**: berkurang tiap terjual, ada peringatan stok menipis.
 - **Buku kasbon**: catat utang, bayar sebagian, tagih lewat WhatsApp sekali ketuk.
 - **Laporan**: omzet, untung kotor, terlaris, jam paling rame, cara bayar, grafik 7 hari.
@@ -37,3 +45,7 @@ Catatan: fitur AI dan mic memakai kemampuan halaman artifact Claude, jadi aktif 
 ## Teknologi
 
 HTML, CSS, dan JavaScript murni dalam satu file, plus PWA (manifest + service worker) supaya bisa di-install dan offline. Font Plus Jakarta Sans. Maskot digambar dengan SVG.
+
+## Gambar promosi
+
+Folder `promo/` berisi 6 gambar 1290×2796 siap pakai untuk App Store / Play Store.
