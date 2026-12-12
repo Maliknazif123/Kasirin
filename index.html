@@ -44,7 +44,8 @@ h2{font-size:20px;margin:22px 0 10px}
 .btn.ghost{background:var(--co2);color:var(--ink)}
 .btn.wide{width:100%;font-size:19px;padding:16px}
 .btn:disabled{opacity:.4}
-.hint{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.hint{display:flex;gap:8px;margin:10px -16px 2px;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}.hint::-webkit-scrollbar{display:none}
+.hint button{flex:none;white-space:nowrap}
 .hint button{background:var(--ye2);border-radius:99px;padding:8px 12px;font-size:14px;font-weight:600;min-height:40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:left;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
@@ -127,6 +128,26 @@ pre.struk{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:1
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-weight:700;z-index:9;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)}
 .toast button{color:var(--ye);font-weight:800;min-height:36px}
 .hide{display:none!important}
+.tgt{display:block;width:100%;text-align:left;background:rgb(255 255 255/.18);color:#fff;border-radius:16px;padding:10px 12px;margin-top:-4px;min-height:44px;font-weight:700;font-size:15px}
+.tgt .pg{height:10px;border-radius:5px;background:rgb(255 255 255/.3);margin-top:6px;overflow:hidden}
+.tgt .pg i{display:block;height:100%;background:var(--ye);border-radius:5px}
+.rcpt{position:relative;background:#fff;color:#1d1410;border-radius:16px 16px 0 0;padding:16px 16px 18px;margin-bottom:14px;font-size:15px}
+.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/20px 20px,linear-gradient(-135deg,#fff 50%,transparent 50%) 0 0/20px 20px}
+.rcpt .rh{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:2px dashed #e8d9cc}
+.rcpt .rh b{display:block;font-size:19px;line-height:1.15}
+.rcpt .rh span,.rcpt .rf span,.rcpt .s2{font-size:13px;color:#7a675c}
+.rcpt .r{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.rcpt .rl{padding:8px 0;border-bottom:2px dashed #e8d9cc}
+.rcpt .tt{font-weight:800;font-size:20px;padding-top:8px}
+.rcpt .rf{display:flex;gap:12px;align-items:center;border-top:2px dashed #e8d9cc;margin-top:8px;padding-top:12px}
+.rcpt .rf b{display:block;font-size:17px}
+.rcpt .qr{flex:none;width:84px;height:84px}.rcpt .qr svg{width:100%;height:100%;display:block}
+.caps{display:grid;gap:10px;margin:12px 0}
+.cap{background:var(--bg);border-radius:16px;padding:12px;white-space:pre-wrap}
+.cap .row{margin-top:8px}
+textarea{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:14px/1.4 ui-monospace,Menlo,monospace;min-height:110px}
+.cf{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;z-index:60;pointer-events:none;animation:cf 1.6s ease-in forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(540deg)}}
 #onb{position:fixed;inset:0;z-index:40;background:var(--co);color:#fff;overflow-y:auto;padding:max(24px,env(safe-area-inset-top,0px)) 16px 32px}
 #onb .in{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
 #onb h1{font-size:clamp(30px,8vw,42px);color:#fff;margin:0}
@@ -172,6 +193,7 @@ pre.struk{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:1
     <span style="display:flex;gap:6px;align-items:center"><button class="chip hide" id="install">Pasang di HP</button><button class="chip" id="help" aria-label="Ulang tutorial">?</button><span class="chip" id="streak"></span></span>
   </div>
   <div class="hero"><span id="mascot"></span><div class="bub" id="bubble">Halo, bos! Siap jualan?</div></div>
+  <button class="tgt" id="tgt"></button>
 </header>
 <main>
 <section id="v-kasir">
@@ -234,13 +256,16 @@ pre.struk{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:1
     <div class="seg" role="group" aria-label="Periode"><button data-per="1" aria-pressed="true">Hari ini</button><button data-per="7" aria-pressed="false">7 hari</button></div>
   </div>
   <div class="stats" id="stats"></div>
-  <button class="btn alt wide" id="openWrap" style="margin-top:12px">Bikin kartu rekap buat Story</button>
+  <button class="btn alt wide" id="openWrap" style="margin-top:12px">Studio konten: kartu rekap &amp; caption</button>
   <h2>Paling laku</h2><div class="card" id="top"></div>
   <h2>Omzet 7 hari terakhir</h2><div class="card"><div class="cols" id="days"></div></div>
   <h2>Cara bayar pelanggan</h2><div class="card" id="payBars"></div>
   <h2>Pencapaian</h2><div class="badges" id="badges"></div>
   <h2>Transaksi terakhir</h2><div class="card" id="hist"></div>
-  <p class="sm">Mau ganti jenis usaha atau ngulang semuanya? <button class="btn ghost" id="reset" style="padding:8px 12px;font-size:14px">Ulang dari awal</button></p>
+  <h2>Data kamu</h2>
+  <div class="card"><p class="sm" style="margin-top:0">Data cuma tersimpan di HP ini. Backup rutin biar aman pas ganti HP.</p>
+  <div class="two"><button class="btn ghost" id="bk">Backup</button><button class="btn ghost" id="rs">Pulihkan</button></div>
+  <button class="sm" id="reset" style="margin-top:8px;min-height:40px;text-decoration:underline">Ulang dari awal</button></div>
 </section>
 
 <section id="v-katalog" class="hide">
@@ -263,6 +288,7 @@ pre.struk{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:1
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast hide" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
 const K='kasirin.v1';
@@ -376,7 +402,7 @@ const lows=()=>S.prods.filter(p=>p.s<=p.min);
 
 function header(){
   $('storeName').textContent=S.store.name;
-  $('streak').innerHTML=flame+streak()+' hari';
+  $('streak').innerHTML=flame+streak()+' hari';renderTarget();
 }
 function greet(){
   const h=new Date().getHours();const g=h<11?'Pagi':h<15?'Siang':h<18?'Sore':'Malam';
@@ -448,6 +474,7 @@ function checkout(){
   refresh();
   const today=sum(txIn(1));
   const crossed=today.om>=1e6&&today.om-tot<1e6;
+  if(S.target&&today.om>=S.target&&today.om-tot<S.target){setTimeout(()=>{confetti();say(`<b>Target hari ini tembus!</b> ${rpS(today.om)} dari target ${rpS(S.target)}. Kamu keren, bos!`,'wow')},400)}
   say(crossed?'<b>Omzet hari ini tembus 1 juta!</b> Badge baru kebuka, cek di Laporan.':`Sip, ${rp(tot)} masuk! Hari ini total <b>${rpS(today.om)}</b>.`,crossed?'wow':'yay');
   struk(tx);
 }
@@ -457,13 +484,23 @@ function strukText(tx){
   return `*${S.store.name}*\n${fmtT(tx.t)}\n--------------------\n`+tx.items.map(i=>`${i.q}x ${i.n}\n   ${rp(i.q*i.p)}`).join('\n')+
   `\n--------------------\n*Total: ${rp(tx.tot)}*\nBayar: ${payName[tx.pay]}${tx.cash?` ${rp(tx.cash)}\nKembali: ${rp(tx.cash-tx.tot)}`:''}${tx.who?`\nAtas nama: ${tx.who}`:''}\n\nMakasih udah mampir! Ditunggu lagi ya`;
 }
-function struk(tx){
+function rcpt(tx){
+  const url=S.store.wa?`https://wa.me/${wa(S.store.wa)}?text=${encodeURIComponent('Halo '+S.store.name+', mau pesan lagi dong!')}`:'';
+  let qr='';
+  if(url&&window.qrcode){try{const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){}}
+  return `<div class="rcpt"><div class="rh">${momo('yay').replace('<svg','<svg width="56" height="51"')}<div><b>${esc(S.store.name)}</b><span>${esc(fmtT(tx.t))}</span></div></div>
+  <div class="rl">${tx.items.map(i=>`<div class="r"><span>${i.q}× ${esc(i.n)}</span><span>${rp(i.q*i.p)}</span></div>`).join('')}</div>
+  <div class="r tt"><span>Total</span><span>${rp(tx.tot)}</span></div>
+  <div class="r s2"><span>${payName[tx.pay]}${tx.cash?' '+rp(tx.cash):''}${tx.who?' · '+esc(tx.who):''}</span><span>${tx.cash>tx.tot?'Kembali '+rp(tx.cash-tx.tot):''}</span></div>
+  <div class="rf">${qr?`<div class="qr">${qr}</div>`:''}<div><b>Makasih, bestie!</b><span>${qr?'Scan buat pesan lagi lewat WA':'Ditunggu jajan lagi ya'}</span></div></div></div>`;
+}
+function struk(tx,old){
   const txt=strukText(tx);
-  openDlg(`<div class="row"><h2 style="margin:0">Transaksi berhasil</h2>${momo('yay').replace('<svg','<svg width="64" height="58"')}</div>
-  <pre class="struk">${esc(txt)}</pre>
-  <div class="two"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Kirim via WA</a><button class="btn alt" data-copy="1">Salin struk</button></div>
-  <button class="btn ghost wide" data-print="${tx.id}" style="margin-top:8px;font-size:16px;padding:12px">Cetak ke printer Bluetooth</button>
-  <div class="two" style="margin-top:8px"><button class="btn ghost" data-undo="1">Batalkan transaksi</button><button class="btn" data-close="1">Lanjut jualan</button></div>`,txt);
+  openDlg(`<div class="row" style="margin-bottom:12px"><h2 style="margin:0">${old?'Struk':'Lunas!'}</h2>${old?'':'<button class="sm" data-undo="1" style="min-height:40px;text-decoration:underline">Batalkan transaksi</button>'}</div>
+  ${rcpt(tx)}
+  <p class="sm" style="text-align:center;margin:16px 0 8px">Screenshot buat dipamerin, atau kirim ke pelanggan.</p>
+  <div class="two"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Kirim WA</a><button class="btn alt" data-print="${tx.id}">Cetak</button></div>
+  <button class="btn wide" data-close="1" style="margin-top:8px">${old?'Tutup':'Lanjut jualan'}</button>`,txt);
 }
 
 /* parser */
@@ -619,12 +656,33 @@ function renderLaporan(){
   const last=S.tx.slice(-8).reverse();
   $('hist').innerHTML=last.length?last.map(t=>`<div class="li"><span class="grow">${esc(t.items.map(i=>i.q+' '+i.n).join(', '))}<br><span class="sm">${fmtT(t.t)} · ${payName[t.pay]}${t.who?' · '+esc(t.who):''}</span></span><b>${rpS(t.tot)}</b><button class="btn ghost" data-struk="${t.id}" style="padding:8px 10px;font-size:14px">Struk</button></div>`).join(''):'<div class="empty">Belum ada transaksi</div>';
 }
-function wrapCard(){
+const TAGS={kopi:'#kopikekinian #coffeeshop #ngopi',warung:'#warung #umkmindonesia #belanjahemat',makanan:'#kulinerlokal #jajanan #makanenak',thrift:'#thriftindonesia #preloved #ootdindo',jastip:'#jastip #preorder #titipbeli',lain:'#umkm #jualanonline'};
+let caps=[];
+function makeCaps(){
+  const s=sum(txIn(7)),d=sum(txIn(1)),top=s.top[0],l=lows()[0],tg=(TAGS[S.type]||TAGS.lain)+' #'+S.store.name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const c=[];
+  if(top)c.push(`Menu juara minggu ini di ${S.store.name}: ${top[0]} 🔥 udah ${top[1]} terjual. Kamu udah cobain belum?\n\n${tg}`);
+  if(d.om)c.push(`POV: jualan hari ini tembus ${rpS(d.om)} 🥹 makasih yang udah mampir, kalian the real MVP 🫶\n\n${tg}`);
+  c.push(`${l?`Restok alert! ${l.n} tinggal dikit`:`Stok ${(S.prods[0]||{n:'menu favorit'}).n} ready`}, gas sebelum kehabisan 🏃‍♀️💨\nPesan langsung lewat WA ya.\n\n${tg}`);
+  if(s.hr!=null)c.push(`Fun fact: jam paling rame di ${S.store.name} itu jam ${s.hr}.00 👀 mampir sebelum antre, bestie!\n\n${tg}`);
+  c.push(`Spill menu andalan kita: ${S.prods.slice(0,3).map(p=>p.n).join(', ')||'segera hadir'} ✨ mana favorit kamu? Tulis di komen!\n\n${tg}`);
+  return c;
+}
+function studio(tab){
   mission('wrap');
+  const seg=`<div class="seg" role="group" style="margin-bottom:12px"><button data-st="card" aria-pressed="${tab==='card'}">Kartu rekap</button><button data-st="cap" aria-pressed="${tab==='cap'}">Caption</button></div>`;
+  if(tab==='cap'){
+    if(!caps.length)caps=makeCaps();
+    openDlg(`${seg}<p class="sm" style="margin:0">Caption dari data jualan kamu, tinggal salin ke TikTok, IG, atau status WA.</p>
+    <div class="caps">${caps.map((c,i)=>`<div class="cap">${esc(c)}<div class="row"><span></span><button class="btn alt" data-cap="${i}" style="padding:8px 14px">Salin</button></div></div>`).join('')}</div>
+    ${AI?'<button class="btn wide" id="aiCap">Bikinin caption baru pakai AI</button>':'<button class="btn ghost wide" id="reCap">Acak ulang</button>'}
+    <button class="btn ghost wide" data-close="1" style="margin-top:8px;font-size:16px;padding:12px">Tutup</button>`);
+    return;
+  }
   const s=sum(txIn(7));const st=streak();const cl=s.n?Math.round((s.n-(s.pays.tunai||0)-(s.pays.kasbon||0))/s.n*100):0;
   const top=s.top[0]||['-',0];
   const cap=`Rekap seminggu ${S.store.name}: omzet ${rp(s.om)}, ${s.n} transaksi, menu juara ${top[0]} (${top[1]} terjual). Makasih semua yang udah jajan!`;
-  openDlg(`<div class="wrap t${wrapT}" id="wcard">
+  openDlg(`${seg}<div class="wrap t${wrapT}" id="wcard">
    <div><div class="k">${esc(S.store.name)} · rekap 7 hari</div><div class="v big" style="margin-top:6px">${rpS(s.om)}</div><div class="k">omzet minggu ini</div></div>
    <div style="display:grid;gap:12px;max-width:62%"><div><div class="k">Menu juara</div><div class="v">${esc(top[0])}</div><div class="k">${top[1]} terjual</div></div>
    <div><div class="k">Jam paling rame</div><div class="v">${s.hr==null?'-':s.hr+'.00'}</div></div>
@@ -635,6 +693,62 @@ function wrapCard(){
    <p class="sm" style="text-align:center">Screenshot kartunya, lalu posting ke Story atau TikTok.</p>
    <div class="two"><button class="btn alt" data-wt="1">Ganti warna</button><button class="btn" data-copy="1">Salin caption</button></div>
    <button class="btn ghost wide" data-close="1" style="margin-top:8px;font-size:16px;padding:12px">Tutup</button>`,cap);
+}
+async function aiCaps(btn){
+  btn.disabled=true;btn.textContent='Momo lagi mikir...';
+  try{
+    const ctx=aiContext();
+    const prompt=`Buat 3 caption jualan untuk TikTok/Instagram buat toko "${S.store.name}" (jenis: ${(TPL[S.type]||TPL.lain).l}). Gaya Gen Z Indonesia, santai, lucu, pakai 1-3 emoji, ajakan beli di akhir, 3-5 hashtag relevan. Pakai data nyata ini, jangan mengarang angka: ${JSON.stringify({produk:ctx.produk.map(p=>p.nama),tujuh_hari:ctx.tujuh_hari,hari_ini:ctx.hari_ini})}
+Balas HANYA JSON: {"captions":["...","...","..."]}`;
+    let out=typeof AI.json==='function'?await AI.json(prompt,{modelTier:'quick'}):null;
+    if(!out){const r=await AI(prompt,{modelTier:'quick'});const m=(r.text||'').match(/\{[\s\S]*\}/);out=JSON.parse(m?m[0]:'{}')}
+    if(typeof out==='string'){const m=out.match(/\{[\s\S]*\}/);out=JSON.parse(m?m[0]:'{}')}
+    const c=(out&&Array.isArray(out.captions)?out.captions:[]).map(String).filter(Boolean);
+    if(c.length){caps=c;studio('cap')}else{toast('AI-nya lagi bengong, coba lagi ya');btn.disabled=false;btn.textContent='Bikinin caption baru pakai AI'}
+  }catch(e){toast(e&&e.code==='rate_limited'?'AI lagi sibuk, coba bentar lagi':'Gagal bikin caption, coba lagi ya');btn.disabled=false;btn.textContent='Bikinin caption baru pakai AI'}
+}
+const wrapCard=()=>studio('card');
+
+/* Target harian */
+function renderTarget(){
+  const el=$('tgt');if(!el)return;
+  if(!S.onb||!S.prods.length){el.classList.add('hide');return}
+  el.classList.remove('hide');
+  if(!S.target){el.innerHTML='Pasang target omzet harian biar makin semangat →';return}
+  const om=sum(txIn(1)).om,pc=Math.min(100,Math.round(om/S.target*100));
+  el.innerHTML=`<span class="row"><span>${pc>=100?'Target hari ini tembus!':'Target hari ini'}</span><span>${rpS(om)} / ${rpS(S.target)}</span></span><span class="pg"><i style="width:${pc}%"></i></span>`;
+}
+function targetDlg(){
+  openDlg(`<h2 style="margin-top:0">Target omzet harian</h2><p class="sm">Momo bakal heboh kalau target tercapai.</p>
+  <div class="quick">${[100000,250000,500000,1000000].map(v=>`<button data-tv="${v}">${rpS(v)}</button>`).join('')}</div>
+  <div class="field"><label for="tv">Atau isi sendiri (Rp)</label><input id="tv" type="number" inputmode="numeric" value="${S.target||''}"></div>
+  <div class="two"><button class="btn ghost" data-tv="0">Hapus target</button><button class="btn" id="tvok">Simpan</button></div>`);
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cs=['#ff5a36','#ffd23f','#3355ff','#1fae5b','#ff8fb1'];
+  for(let i=0;i<28;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%cs.length];c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}
+  try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
+}
+
+/* Backup */
+function backupDlg(){
+  const code=JSON.stringify(S);const file=!/claude/.test(location.hostname);
+  openDlg(`<h2 style="margin-top:0">Backup data</h2><p class="sm">Simpan kode ini di tempat aman (misal kirim ke WA sendiri). Nanti tinggal tempel di menu Pulihkan.</p>
+  <textarea readonly id="bkt">${esc(code)}</textarea>
+  <div class="two" style="margin-top:8px"><button class="btn alt" data-copy="1">Salin kode</button>${file?'<button class="btn" id="bkf">Simpan file</button>':'<button class="btn" data-close="1">Tutup</button>'}</div>
+  ${file?'<button class="btn ghost wide" data-close="1" style="margin-top:8px;font-size:16px;padding:12px">Tutup</button>':''}`,code);
+}
+function restoreDlg(){
+  openDlg(`<h2 style="margin-top:0">Pulihkan data</h2><p class="sm">Tempel kode backup, atau pilih file backup. Data di HP ini bakal diganti.</p>
+  <textarea id="rst" placeholder="Tempel kode backup di sini"></textarea>
+  <div class="field"><label for="rsf">Atau pilih file</label><input id="rsf" type="file" accept=".json,.txt,application/json,text/plain"></div>
+  <div class="two"><button class="btn ghost" data-close="1">Batal</button><button class="btn" id="rsok">Pulihkan</button></div>`);
+}
+function doRestore(txt){
+  try{const o=JSON.parse(txt);if(!o||!Array.isArray(o.prods)||!Array.isArray(o.tx))throw 0;
+    o.debts=o.debts||[];o.mis=o.mis||{};o.store=o.store||{name:'Tokoku',wa:''};o.onb=true;S=o;save();closeDlg();cart=[];refresh();greet();toast('Data berhasil dipulihkan!')}
+  catch(e){toast('Kodenya nggak valid, cek lagi ya')}
 }
 
 /* KATALOG */
@@ -679,6 +793,17 @@ document.addEventListener('click',e=>{
   if(d.editok){saveEdit(d.editok);return}
   if(d.del){const bt=b;if(bt.dataset.sure){S.prods=S.prods.filter(x=>x.id!==d.del);cart=cart.filter(c=>c.id!==d.del);save();closeDlg();refresh();toast('Barang dihapus')}else{bt.dataset.sure=1;bt.textContent='Yakin hapus?'}return}
   if(b.id==='help'){startTour();return}
+  if(b.id==='tgt'){targetDlg();return}
+  if(d.tv!==undefined){if(+d.tv){$('tv').value=d.tv}else{S.target=0;save();closeDlg();renderTarget()}return}
+  if(b.id==='tvok'){S.target=Math.max(0,+$('tv').value||0);save();closeDlg();renderTarget();toast(S.target?'Target '+rpS(S.target)+' dipasang!':'Target dihapus');return}
+  if(d.st){studio(d.st);return}
+  if(d.cap){copy(caps[+d.cap]||'');return}
+  if(b.id==='reCap'){caps=makeCaps().sort(()=>Math.random()-.5);studio('cap');return}
+  if(b.id==='aiCap'){aiCaps(b);return}
+  if(b.id==='bk'){backupDlg();return}
+  if(b.id==='rs'){restoreDlg();return}
+  if(b.id==='bkf'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='kasirin-backup-'+new Date().toLocaleDateString('id-ID').replace(/\//g,'-')+'.json';a.click();toast('File backup disimpan')}catch(e){toast('Gagal simpan file, pakai Salin kode aja')}return}
+  if(b.id==='rsok'){const f=$('rsf').files&&$('rsf').files[0];if(f){f.text().then(doRestore)}else doRestore($('rst').value);return}
   if(d.misclose){S.mis.hide=1;save();renderMisi();return}
   if(d.add){addCart(d.add);return}
   if(d.inc){addCart(d.inc);return}
@@ -704,7 +829,7 @@ document.addEventListener('click',e=>{
   if(d.close){closeDlg();return}
   if(d.print){const t=S.tx.find(x=>x.id===d.print);if(t)printBT(t);return}
   if(d.undo){closeDlg();if(lastUndo){lastUndo();lastUndo=null}return}
-  if(d.struk){const t=S.tx.find(x=>x.id===d.struk);if(t){lastUndo=null;openDlg(`<h2 style="margin-top:0">Struk</h2><pre class="struk">${esc(strukText(t))}</pre><div class="two"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(strukText(t))}" target="_blank" rel="noopener">Kirim via WA</a><button class="btn alt" data-copy="1">Salin</button></div><button class="btn ghost wide" data-print="${t.id}" style="margin-top:8px;font-size:16px;padding:12px">Cetak Bluetooth</button><button class="btn ghost wide" data-close="1" style="margin-top:8px;font-size:16px;padding:12px">Tutup</button>`,strukText(t))}return}
+  if(d.struk){const t=S.tx.find(x=>x.id===d.struk);if(t){lastUndo=null;struk(t,true)}return}
   if(d.cinc){const p=prodOf(d.cinc);shopCart[d.cinc]=Math.min(p.s,(shopCart[d.cinc]||0)+1);renderKatalog();return}
   if(d.cdec){shopCart[d.cdec]=Math.max(0,(shopCart[d.cdec]||0)-1);renderKatalog();return}
   if(b.id==='toKasir'){Object.entries(shopCart).forEach(([id,q])=>q&&addCart(id,q,true));shopCart={};pay='qris';location.hash='#kasir';say('<b>Ada pesanan baru dari katalog!</b> Udah aku masukin ke keranjang, tinggal proses.','wow');return}
@@ -804,9 +929,10 @@ document.addEventListener('click',e=>{
 const TOUR=[
   ['say','Ketik kayak lagi ngobrol, misal "jual 2 kopi susu, bayar qris". Momo yang masukin ke keranjang. Bisa juga nanya "hari ini untung berapa?"'],
   ['prods','Atau ketuk barangnya langsung. Abis itu pilih cara bayar dan struk bisa dikirim lewat WA.'],
+  ['tgt','Pasang target omzet harian di sini. Kalau tembus, ada perayaan kecil dari Momo.'],
   ['nav-stok','Stok berkurang sendiri tiap ada yang kejual. Aku ingetin kalau barang mau habis. Barang baru juga ditambah di sini.'],
   ['nav-kasbon','Ada yang ngutang? Catat di sini, terus tagih lewat WA cukup sekali ketuk.'],
-  ['nav-laporan','Cek omzet, untung, dan menu terlaris. Ada tombol bikin kartu rekap buat Story juga.'],
+  ['nav-laporan','Cek omzet dan untung, terus buka Studio konten buat kartu rekap dan caption siap posting. Jangan lupa backup data di sini.'],
   ['nav-katalog','Bikin menu online buat bio IG atau TikTok. Pesanan pembeli langsung masuk ke WA kamu.'],
   ['misi','Kerjain misi pertama ini biar cepet jago. Kalau lupa caranya, ketuk tombol ? di atas buat ulang tutorial ini.']
 ];

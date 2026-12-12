@@ -12,7 +12,10 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 - **Stok otomatis**: berkurang tiap terjual, ada peringatan stok menipis.
 - **Buku kasbon**: catat utang, bayar sebagian, tagih lewat WhatsApp sekali ketuk.
 - **Laporan**: omzet, untung kotor, terlaris, jam paling rame, cara bayar, grafik 7 hari.
-- **Kartu rekap ala Wrapped**: siap di-screenshot buat Story atau TikTok.
+- **Studio konten**: kartu rekap ala Wrapped plus caption + hashtag siap posting dari data jualan (bisa dibikinin AI).
+- **Struk estetik**: tampilan struk ala receipt dengan QR untuk pesan lagi lewat WhatsApp.
+- **Target harian**: progress bar omzet, ada perayaan kecil kalau tembus.
+- **Backup & pulihkan**: salin kode atau simpan file backup.
 - **Gamifikasi**: streak harian dan badge pencapaian.
 - **Katalog online**: tampilan menu untuk pembeli, pesanan masuk lewat WhatsApp.
 - Mode gelap otomatis mengikuti setelan HP.
