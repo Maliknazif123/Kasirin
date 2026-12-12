@@ -320,7 +320,7 @@ body.compact .snapcta{padding:8px;min-height:40px;font-size:14px}
 .camF{position:absolute;width:min(78vw,62vh);aspect-ratio:1;border:3px solid #fff;border-radius:24px;box-shadow:0 0 0 100vmax rgb(0 0 0/.45)}
 .camB{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;align-items:center}
 .shut{width:76px;height:76px;border-radius:50%;background:#fff;border:6px solid #ff5a36;box-shadow:0 0 0 4px #fff}.cbtn{width:52px;height:52px;border-radius:50%;background:rgb(255 255 255/.2);color:#fff;font-size:22px;font-weight:800}
-.camT{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;color:#fff;font-weight:700;margin:0}
+.camT{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:16px;right:16px;text-align:center;color:#fff;font-weight:700;margin:0;z-index:2}
 </style>
 </head>
 <body>
@@ -1438,7 +1438,7 @@ async function camStart(fallbackId){
   camStop(true);
   try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFace,width:{ideal:1440},height:{ideal:1440}},audio:false});
     const v=$('camV');v.srcObject=camStream;await v.play().catch(()=>{});$('camT').textContent='Taruh barangnya di tengah kotak';}
-  catch(e){camClose();toast(e&&e.name==='NotAllowedError'?'Izin kamera ditolak, pilih dari galeri dulu ya':'Kamera nggak bisa dibuka, pilih dari galeri ya');if(fallbackId)$(fallbackId==='snapC'?'snapF':'pimg').click()}
+  catch(e){camStop();const t=$('camT');if(t)t.innerHTML=(e&&e.name==='NotAllowedError'?'Izin kamera ditolak. Klik ikon gembok di address bar → Kamera → Izinkan, lalu coba lagi.':e&&e.name==='NotFoundError'?'Kamera nggak ketemu di perangkat ini.':'Kamera lagi dipakai aplikasi lain atau nggak bisa dibuka.')+`<br><br><label class="btn alt" for="${fallbackId==='pcam'?'pimg':'snapF'}" id="camGal" style="display:inline-flex">🖼️ Pilih dari galeri</label>`;const g=$('camGal');if(g)g.addEventListener('click',()=>setTimeout(camClose,300))}
 }
 function camStop(keep){try{camStream&&camStream.getTracks().forEach(t=>t.stop())}catch(e){}camStream=null}
 function camClose(){camStop();const d=$('camDlg');if(d){try{d.close()}catch(e){d.removeAttribute('open')}d.innerHTML=''}}
