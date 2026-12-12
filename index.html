@@ -438,6 +438,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-
     <div class="row" style="justify-content:flex-start;gap:12px"><button type="button" id="miniAvB" aria-label="Ganti foto profil" style="position:relative;padding:0"><span id="miniAv"></span><span style="position:absolute;right:-4px;bottom:-4px;background:var(--yl,#ffd23f);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px">📷</span></button><div><b id="miniName" style="font-size:19px"></b><div class="sm" id="linkInfo">Lagi nyiapin link...</div></div></div>
     <div class="share">
       <button class="btn alt" id="copyLink">Salin link bio</button>
+      <button class="btn ghost" id="shortLink">✂️ Link pendek</button>
       <a class="btn wa" id="waShare" href="#" target="_blank" rel="noopener">Bagikan ke WA</a>
       <button class="btn" id="snap2">📸 Story dari foto</button>
       <button class="btn alt" id="storyCard">Kartu menu + QR</button>
@@ -466,7 +467,10 @@ body::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-
     <p class="sm" style="margin-top:0">Pilih yang kamu terima. Pembeli bisa milih pas pesan.</p>
     <div class="pays" id="pms"></div>
     <div class="field"><label for="sew">Nomor e-wallet / rekening (opsional)</label><input id="sew" data-sf="ew" maxlength="80" placeholder="Misal: DANA 0812xxxx a.n. Rina"></div>
-    <div class="row" style="justify-content:flex-start;gap:14px;margin-top:6px"><span id="qrPrev"></span><div class="field" style="flex:1;margin:0"><label for="sqr">Gambar QRIS toko</label><input id="sqr" type="file" accept="image/*"></div></div>
+    <span class="lbl" style="font-weight:700;display:block;margin-top:8px">Gambar QRIS toko</span>
+    <div class="pfedit" style="margin:6px 0"><span id="qrPrev"></span><div style="flex:1"><div class="two"><button type="button" class="btn" id="camQris" style="font-size:15px;padding:10px">📷 Foto QRIS</button><label class="btn alt" for="sqr" style="font-size:15px;padding:10px">🖼️ Galeri</label></div><button type="button" class="btn wa wide hide" id="sendQris" style="margin-top:8px;font-size:15px;padding:10px">Kirim QRIS ke WA</button></div></div>
+    <input id="sqr" type="file" accept="image/*" class="hide">
+    <p class="sm" style="margin:0">Foto stiker QRIS dari bank/e-wallet kamu. Habis pembeli pesan lewat link, tinggal kirim QRIS-nya ke chat mereka.</p>
     <p class="sm" style="margin:6px 0 0">QRIS bisa kamu tunjukin ke pelanggan langsung dari kasir.</p>
   </div>
   <h2>Tampilan buat pembeli</h2>
@@ -977,7 +981,7 @@ function doRestore(txt){
 const KCOL=['#ff5a36','#3355ff','#1fae5b','#8a5cff','#ff8fb1','#1d1410'];
 const PM=[['qris','QRIS'],['gopay','GoPay'],['dana','DANA'],['ovo','OVO'],['transfer','Transfer bank'],['cod','Bayar di tempat']];
 const BASE=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://maliknazif123.github.io/Kasirin/';
-let shopCart={},shopForm={nm:'',mode:'ambil',addr:'',note:'',pay:''},shopUrl='',shopLite='',linkTimer=null;
+let shopCart={},shopForm={nm:'',mode:'ambil',addr:'',note:'',pay:''},shopUrl='',shopLite='',shopLong='',linkTimer=null;
 function readImg(file,max,q,square){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
   let sx=0,sy=0,sw=im.width,sh=im.height;if(square){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}
   const sc=Math.min(1,max/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*sc));c.height=Math.max(1,Math.round(sh*sc));
@@ -1048,13 +1052,16 @@ function renderKatalog(){
   const av=`<span class="av" style="--k:${st.k}">${st.ph?`<img src="${st.ph}" alt="">`:initial(st.name)}</span>`;
   $('phPrev').innerHTML=av;$('miniAv').innerHTML=av;$('miniName').textContent=st.name;$('delLogo').classList.toggle('hide',!st.ph);
   document.querySelectorAll('[data-rlogo]').forEach(x=>x.setAttribute('aria-pressed',String((S.set.rlogo||'toko')===x.dataset.rlogo)));$('rbrandSw').setAttribute('aria-pressed',String(S.set.rbrand!==false));
-  $('qrPrev').innerHTML=`<span class="qrp">${st.qris?`<img src="${st.qris}" alt="QRIS">`:'Belum ada'}</span>`;
+  $('sendQris').classList.toggle('hide',!st.qris);$('qrPrev').innerHTML=`<span class="qrp">${st.qris?`<img src="${st.qris}" alt="QRIS">`:'Belum ada'}</span>`;
   $('shop').innerHTML=shopHTML(T,false);
   clearTimeout(linkTimer);linkTimer=setTimeout(updLink,250);
 }
 async function updLink(){
   try{shopUrl=BASE+'?toko='+await encToko(true);shopLite=BASE+'?toko='+await encToko(false)}catch(e){shopUrl=shopLite=BASE}
-  $('linkInfo').textContent=S.store.wa?'Link toko siap dibagikan':'Isi nomor WA dulu biar pesanan bisa masuk';
+  shopLong=shopUrl;const sh=S.store.short,sg=menuSig();
+  if(sh&&sh.u){shopUrl=shopLite=sh.u}
+  $('linkInfo').innerHTML=!S.store.wa?'Isi nomor WA dulu biar pesanan bisa masuk':sh&&sh.u?`<b style="color:var(--co)">${esc(sh.u.replace('https://',''))}</b>${sh.sig!==sg?' · <span style="color:var(--warn)">menu/harga berubah, perbarui</span>':''}`:'Link toko siap dibagikan';
+  $('shortLink').textContent=sh&&sh.u?(sh.sig!==sg?'🔄 Perbarui link pendek':'✂️ Ganti link pendek'):'✂️ Bikin link pendek';
   $('openShop').href=shopUrl;
   $('waShare').href=waLink('',`Halo! ${S.store.name} sekarang bisa pesan online lho 🛍️ Cek menu & order langsung di sini:\n${shopUrl}`);
 }
@@ -1070,7 +1077,7 @@ function storyDlg(){
    <p class="sm" style="text-align:center">Screenshot, terus posting ke Story IG atau status WA. Tambahin stiker link pakai link toko kamu.</p>
    <div class="two"><button class="btn alt" data-copy="1">Salin link</button><button class="btn" data-close="1">Tutup</button></div>`,shopUrl);
 }
-function qrisDlg(){openDlg(`<h2 style="margin-top:0;text-align:center">Scan buat bayar</h2><img src="${S.store.qris}" alt="QRIS" style="width:100%;border-radius:16px;background:#fff"><p class="sm" style="text-align:center">Total ${rp(cart.reduce((a,c)=>a+c.q*prodOf(c.id).p,0))}</p><button class="btn wide" data-close="1">Udah bayar</button>`)}
+function qrisDlg(){openDlg(`<h2 style="margin-top:0;text-align:center">Scan buat bayar</h2><img src="${S.store.qris}" alt="QRIS" style="width:100%;border-radius:16px;background:#fff"><p class="sm" style="text-align:center">Total ${rp(cart.reduce((a,c)=>a+c.q*prodOf(c.id).p,0))}</p><div class="two"><button class="btn wa" id="sendQris2">Kirim ke WA</button><button class="btn" data-close="1">Udah bayar</button></div>`)}
 
 /* mode pembeli (link ?toko=) */
 let BT=null;
@@ -1783,6 +1790,52 @@ document.addEventListener('click',async e=>{
   if(b.id==='delLogo'){delete S.store.ph;delete S.store.phs;save();renderKatalog();toast('Foto profil dihapus');return}
   if(d.rlogo){S.set.rlogo=d.rlogo;save();renderKatalog();toast(d.rlogo==='momo'?'Struk pakai Momo':'Struk pakai logo toko');return}
   if(b.id==='rbrandSw'){S.set.rbrand=S.set.rbrand===false;save();renderKatalog();return}
+});
+
+/* v13: link pendek (is.gd, tanpa server sendiri) + kirim QRIS */
+function menuSig(){const T=tokoData();return JSON.stringify([T.n,T.w,T.pay,T.ew,T.o,T.p.map(p=>[p.n,p.p])])}
+function slugA(t){let a=String(t||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9_]/g,'');if(a.length<5)a=(a+'toko'+Math.floor(Math.random()*900+100)).slice(0,12);return a.slice(0,30)}
+function shortDlg(){
+  const sh=S.store.short;let a=sh&&sh.a?sh.a:slugA(S.store.name);
+  if(sh&&sh.a&&sh.sig!==menuSig()){const m=a.match(/^(.*?)(\d*)$/);a=m[1]+((+m[2]||1)+1)}
+  openDlg(`<h2 style="margin-top:0">Link pendek buat bio</h2>
+  <p class="sm" style="margin-top:-4px">Biar rapi di bio IG, TikTok, Threads, atau status WA.</p>
+  <div class="field"><label for="slA">Nama link (huruf/angka, min. 5)</label><div class="row" style="gap:6px"><b>is.gd/</b><input id="slA" value="${esc(a)}" maxlength="30" autocapitalize="off" style="flex:1"></div></div>
+  <button class="btn wide" id="slGo">Bikin link</button>
+  <p class="sm" id="slMsg" style="margin:10px 0 0">Link pendek nyimpen menu & harga saat ini. Kalau nanti ganti harga atau nambah menu, pencet "Perbarui" (nama link-nya ditambah angka). Dibikin lewat layanan gratis is.gd, tanpa server Kasirin.</p>
+  <button class="btn ghost wide" data-close="1" style="margin-top:10px">Batal</button>`);
+}
+function jsonp(u){return new Promise((res,rej)=>{const cb='kz'+Date.now()+Math.floor(Math.random()*1e3),sc=document.createElement('script');const t=setTimeout(()=>{clean();rej(new Error('timeout'))},12000);
+  function clean(){clearTimeout(t);delete window[cb];sc.remove()}window[cb]=d=>{clean();res(d)};sc.onerror=()=>{clean();rej(new Error('net'))};sc.src=u+'&callback='+cb;document.head.appendChild(sc)})}
+async function makeShort(alias){
+  const long=shopLong||shopUrl;let last='';
+  for(const host of ['is.gd','v.gd']){
+    try{const d=await jsonp(`https://${host}/create.php?format=json&logstats=0&url=${encodeURIComponent(long)}${alias?'&shorturl='+encodeURIComponent(alias):''}`);
+      if(d&&d.shorturl)return {u:d.shorturl,a:alias,sig:menuSig()};
+      last=d&&d.errormessage||'gagal';if(d&&d.errorcode===2)throw Object.assign(new Error(last),{taken:1});
+    }catch(e){if(e.taken)throw e;last=e.message}
+  }
+  throw new Error(last);
+}
+async function sendQris(total){
+  const q=S.store.qris;if(!q){toast('Upload QRIS dulu di tab Toko');return}
+  const txt=`Halo! Ini QRIS ${S.store.name}${total?` buat bayar ${rp(total)}`:''}. Scan pakai m-banking atau e-wallet apa aja ya. Makasih 🙏`;
+  try{const bl=await (await fetch(q)).blob(),f=new File([bl],'qris-'+slugA(S.store.name)+'.jpg',{type:bl.type||'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+  }catch(e){if(e&&e.name==='AbortError')return}
+  window.open(waLink('',txt),'_blank','noopener');toast('Gambar QRIS ke-download. Lampirin di chat WA ya 📎');
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='shortLink'){shortDlg();return}
+  if(b.id==='slGo'){const a=slugA($('slA').value);$('slA').value=a;b.disabled=true;b.textContent='Lagi dibikin...';
+    try{const r=await makeShort(a);S.store.short=r;save();renderKatalog();closeDlg();copy(r.u);toast('Link pendek jadi & tersalin: '+r.u.replace('https://',''))}
+    catch(er){b.disabled=false;b.textContent='Coba lagi';$('slMsg').innerHTML=er.taken?'<b style="color:var(--warn)">Nama itu udah dipakai orang.</b> Coba tambahin angka atau nama kota, misal '+esc(a)+'_jkt':'<b style="color:var(--warn)">Gagal bikin link</b> ('+esc(er.message)+'). Cek internet, atau pakai "Salin link bio" dulu.'}
+    return}
+  if(b.id==='camQris'){openCam(async u=>{S.store.qris=await shrinkUrl(u,700);save();renderKatalog();toast('QRIS tersimpan')},'sqr');return}
+  if(b.id==='sendQris'){sendQris(0);return}
+  if(b.id==='sendQris2'){sendQris(cart.reduce((a,c)=>a+c.q*prodOf(c.id).p,0));return}
 });
 
 const TK=new URLSearchParams(location.search).get('toko');
