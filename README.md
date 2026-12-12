@@ -9,7 +9,7 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 ## Fitur
 
 - **Foto barang → langsung jadi Story**: ambil foto, pilih barang dan gaya (Ready hari ini, Menu baru, Promo, Tinggal dikit, Udah buka), Momo bikinin gambar Story 1080x1920 lengkap harga, nama toko, dan QR order. Sekali ketuk posting ke IG/WA (Web Share), caption otomatis disalin.
-- **Video tutorial ala Story** (45 detik) dengan suara Momo, jadi nggak perlu banyak baca.
+- **Video tutorial ala Story** (sekitar 50 detik) dengan suara Momo yang natural (dibuat pakai ElevenLabs, file di `audio/`), jadi nggak perlu banyak baca. Kalau audionya gagal dimuat, otomatis pakai suara bawaan HP.
 - **Mulai gampang**: layar sambutan pilih jenis usaha (kopi, warung, makanan, thrift, jastip), mulai dari nol atau pakai data contoh, tur singkat bareng Momo, dan misi pertama ala game.
 - **Kasir cepat**: ketuk barang atau ketik/ngomong santai ("jual 2 kopsu sama roti, bayar qris"). Bayar Tunai (kembalian otomatis), QRIS, GoPay, DANA, atau Kasbon. Struk dikirim lewat WhatsApp atau dicetak ke printer thermal Bluetooth 58mm (ESC/POS lewat Web Bluetooth).
 - **Asisten AI Momo**: paham singkatan dan salah ketik, bisa jawab "minggu ini paling laku apa?", kasih ide promo dan caption. Kalau AI tidak tersedia, ada parser sederhana sebagai cadangan.

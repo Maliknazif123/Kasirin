@@ -1454,7 +1454,10 @@ const TUT=[
  {c:'Udah siap jualan? Gas!',v:'Udah siap jualan? Gas, bos!',h:(first)=>`<div class="mo">${momo('wow')}</div>`,end:true}
 ];
 let tutI=0,tutTimer=null,tutSound=true,tutFirst=false,tutPaused=false,tutLeft=0,tutStart=0;
-const tutDur=i=>Math.max(4200,TUT[i].v.split(' ').length*430+900);
+const tutDur=i=>Math.max(3800,Math.round(((typeof VO!=='undefined'&&VO[i])||TUT[i].v.split(' ').length*.43)*1000)+1300);
+const VO=[5.3,7.1,5.9,4.2,5.6,5.4,5.6,7.6,2.6];let voA=null;
+function voStop(){try{if(voA){voA.pause();voA=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function voice(i,t){voStop();if(!tutSound)return;try{const a=new Audio('audio/momo-t'+i+'.mp3');voA=a;a.play().catch(()=>{if(voA===a){voA=null;speak(t)}})}catch(e){speak(t)}}
 function speak(t){try{if(!tutSound||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';const v=speechSynthesis.getVoices().find(x=>/^id/i.test(x.lang));if(v)u.voice=v;u.rate=1.05;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
 function playTut(first){
   tutFirst=first;tutI=0;tutPaused=false;
@@ -1473,15 +1476,15 @@ function tutShow(){
   document.querySelectorAll('#tut .segs i').forEach((x,i)=>{x.className=i<tutI?'done':i===tutI?'on':'';x.firstChild.style.animationDuration=dur+'ms'});
   const segOn=document.querySelector('#tut .segs i.on b');if(segOn){segOn.style.animation='none';segOn.offsetHeight;segOn.style.animation=''}
   $('tSc').innerHTML=`<div class="vis">${sc.h(tutFirst)}</div><div class="tcap">${esc(sc.c)}</div>${sc.end?`<div class="end"><button class="btn alt wide" id="tGo">${tutFirst?'Mulai sekarang':'Oke, siap!'}</button><button class="skip" id="tAgain" style="color:#fff;text-decoration:underline;min-height:44px">Ulang videonya</button></div>`:''}`;
-  speak(sc.v);
+  voice(tutI,sc.v);
   if(!sc.end){tutLeft=dur;tutStart=Date.now();if(!tutPaused)tutTimer=setTimeout(tutNext,dur)}
 }
 function tutNext(){if(tutI<TUT.length-1){tutI++;tutShow()}}
 function tutPrev(){if(tutI>0){tutI--;tutShow()}}
-function tutClose(){clearTimeout(tutTimer);try{speechSynthesis.cancel()}catch(e){}const el=$('tut');if(el)el.remove();if(tutFirst&&ob.step===0){ob.step=1;renderOnb()}}
+function tutClose(){clearTimeout(tutTimer);voStop();const el=$('tut');if(el)el.remove();if(tutFirst&&ob.step===0){ob.step=1;renderOnb()}}
 function tutTogglePause(){
   tutPaused=!tutPaused;$('tut').classList.toggle('paused',tutPaused);updTutBtns();
-  try{tutPaused?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}
+  try{tutPaused?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}try{if(voA)tutPaused?voA.pause():voA.play().catch(()=>{})}catch(e){}
   if(TUT[tutI].end)return;
   if(tutPaused){clearTimeout(tutTimer);tutLeft-=Date.now()-tutStart}else{tutStart=Date.now();tutTimer=setTimeout(tutNext,Math.max(300,tutLeft))}
 }
@@ -1493,7 +1496,7 @@ document.addEventListener('click',e=>{
   if(b.id==='tNext'){if(tutPaused)tutTogglePause();return tutNext()}
   if(b.id==='tPrev'){if(tutPaused)tutTogglePause();return tutPrev()}
   if(b.id==='tPause')return tutTogglePause();
-  if(b.id==='tSnd'){tutSound=!tutSound;updTutBtns();if(!tutSound){try{speechSynthesis.cancel()}catch(er){}}else speak(TUT[tutI].v);return}
+  if(b.id==='tSnd'){tutSound=!tutSound;updTutBtns();if(!tutSound){voStop()}else voice(tutI,TUT[tutI].v);return}
 });
 document.addEventListener('keydown',e=>{if(!$('tut'))return;if(e.key==='ArrowRight')tutNext();if(e.key==='ArrowLeft')tutPrev();if(e.key==='Escape')tutClose();if(e.key===' '){e.preventDefault();tutTogglePause()}});
 try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
