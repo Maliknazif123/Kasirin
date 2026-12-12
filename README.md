@@ -8,6 +8,8 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 
 ## Fitur
 
+> **Kasir gratis, jualan makin laris.** Gratis 100% buat UMKM.
+
 - **Foto barang → langsung jadi Story**: ambil foto, pilih barang dan gaya (Ready hari ini, Menu baru, Promo, Tinggal dikit, Udah buka), Momo bikinin gambar Story 1080x1920 lengkap harga, nama toko, dan QR order. Sekali ketuk posting ke IG/WA (Web Share), caption otomatis disalin.
 - **Video tutorial ala Story** (sekitar 50 detik) dengan suara Momo yang natural (dibuat pakai ElevenLabs, file di `audio/`), jadi nggak perlu banyak baca. Kalau audionya gagal dimuat, otomatis pakai suara bawaan HP.
 - **Mulai gampang**: layar sambutan pilih jenis usaha (kopi, warung, makanan, thrift, jastip), mulai dari nol atau pakai data contoh, tur singkat bareng Momo, dan misi pertama ala game.
@@ -30,6 +32,10 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 - **Toko online tanpa website**: profil toko (foto, bio, alamat, jam buka, IG/TikTok, warna), foto produk, pilihan pembayaran (QRIS, GoPay, DANA, OVO, transfer, bayar di tempat). Satu link yang beneran bisa dibuka pembeli (data toko dikompres di dalam link, tanpa server), pesanan masuk lewat WhatsApp. Ada tombol bagikan ke WA dan kartu Story IG dengan QR.
 - **QRIS di kasir**: upload gambar QRIS, tunjukin ke pelanggan langsung dari layar kasir.
 - Mode gelap otomatis mengikuti setelan HP.
+
+## Aplikasi Android (Play Store)
+
+Folder [`android/`](android/) berisi proyek Android Studio (Trusted Web Activity) buat build AAB ke Play Store. Panduan lengkap di [android/README.md](android/README.md). Bahan promosi dan teks Play Store ada di [promo/PROMOSI.md](promo/PROMOSI.md).
 
 ## Coba langsung
 
