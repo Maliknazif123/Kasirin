@@ -5,6 +5,12 @@ Proyek ini membungkus web Kasirin (https://maliknazif123.github.io/Kasirin/) jad
 - Package: `io.github.maliknazif123.kasirin` (nggak bisa diganti setelah rilis)
 - minSdk 24 (Android 7+), targetSdk 35, AGP 8.9.1, Gradle 8.11.1
 
+## 0. Cara paling cepat nyoba di HP (tanpa Android Studio)
+Tiap ada perubahan di folder `android/`, GitHub otomatis build APK tes dan taruh di
+https://github.com/Maliknazif123/Kasirin/releases/tag/android-tes
+Buka link itu di HP Android → download `kasirin-tes.apk` → izinkan "instal dari sumber tidak dikenal" → buka.
+(APK tes ini bukan buat Play Store; Play Store butuh AAB yang ditandatangani, lihat langkah 1.)
+
 ## 1. Build di Android Studio
 1. Buka Android Studio → **Open** → pilih folder `android/` ini.
 2. Tunggu Gradle sync selesai (pertama kali agak lama, download library).
@@ -12,6 +18,8 @@ Proyek ini membungkus web Kasirin (https://maliknazif123.github.io/Kasirin/) jad
 4. Buat file buat Play Store: **Build → Generate Signed App Bundle / APK → Android App Bundle**.
    - Bikin keystore baru (`kasirin.jks`). **Simpan file + password-nya baik-baik, jangan di-upload ke GitHub.** Hilang = nggak bisa update aplikasi.
    - Pilih `release`. Hasilnya `app/release/app-release.aab`.
+
+**Opsional, AAB tanda tangan otomatis dari GitHub:** isi 4 secret di repo (Settings → Secrets and variables → Actions): `KEYSTORE_BASE64` (isi file .jks di-base64), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Habis itu AAB di tab Actions → artifact `kasirin-release-aab` udah siap upload.
 
 ## 2. Hilangkan address bar (Digital Asset Links)
 Tanpa langkah ini aplikasi tetap jalan, tapi di atas muncul bar alamat kayak browser.
