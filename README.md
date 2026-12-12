@@ -18,7 +18,7 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 
 ## Coba langsung
 
-Demo: https://maliknazif123.github.io/kasirin/
+Demo: https://maliknazif123.github.io/Kasirin/
 
 Buka di Chrome HP, lalu ketuk **Pasang di HP** (atau menu ⋮ → Instal aplikasi) supaya Kasirin muncul di layar utama dan tetap jalan offline.
 
