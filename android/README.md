@@ -3,7 +3,7 @@
 Proyek ini membungkus web Kasirin (https://maliknazif123.github.io/Kasirin/) jadi aplikasi Android pakai **Trusted Web Activity** (cara resmi Google, library `androidbrowserhelper`). Jadi kalau web di-update, aplikasi di HP ikut ter-update tanpa upload ulang.
 
 - Package: `io.github.maliknazif123.kasirin` (nggak bisa diganti setelah rilis)
-- minSdk 23, targetSdk 35, AGP 8.9.1, Gradle 8.11.1
+- minSdk 24 (Android 7+), targetSdk 35, AGP 8.9.1, Gradle 8.11.1
 
 ## 1. Build di Android Studio
 1. Buka Android Studio → **Open** → pilih folder `android/` ini.
