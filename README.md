@@ -1,0 +1,27 @@
+# Kasirin
+
+Prototipe aplikasi kasir untuk UMKM anak muda: warung, kopi kekinian, thrift, jastip, sampai jualan di TikTok Shop. Dibikin super simpel, tulisan besar, dan ditemani maskot **Momo** si bakpao.
+
+Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
+
+## Fitur
+
+- **Kasir cepat**: ketuk barang atau ketik/ngomong santai ("jual 2 kopsu sama roti, bayar qris"). Bayar Tunai (kembalian otomatis), QRIS, GoPay, DANA, atau Kasbon. Struk dikirim lewat WhatsApp atau dicetak ke printer thermal Bluetooth 58mm (ESC/POS lewat Web Bluetooth).
+- **Asisten AI Momo**: paham singkatan dan salah ketik, bisa jawab "minggu ini paling laku apa?", kasih ide promo dan caption. Kalau AI tidak tersedia, ada parser sederhana sebagai cadangan.
+- **Stok otomatis**: berkurang tiap terjual, ada peringatan stok menipis.
+- **Buku kasbon**: catat utang, bayar sebagian, tagih lewat WhatsApp sekali ketuk.
+- **Laporan**: omzet, untung kotor, terlaris, jam paling rame, cara bayar, grafik 7 hari.
+- **Kartu rekap ala Wrapped**: siap di-screenshot buat Story atau TikTok.
+- **Gamifikasi**: streak harian dan badge pencapaian.
+- **Katalog online**: tampilan menu untuk pembeli, pesanan masuk lewat WhatsApp.
+- Mode gelap otomatis mengikuti setelan HP.
+
+## Cara mencoba
+
+Buka `index.html` di browser (paling pas di Chrome HP). Data awal adalah contoh, bisa dikosongkan dari tab Laporan.
+
+Catatan: fitur AI dan mic memakai kemampuan halaman artifact Claude, jadi aktif saat dibuka sebagai artifact. Printer Bluetooth butuh Chrome di Android/desktop dan halaman yang dibuka langsung (bukan di dalam iframe yang memblokir Bluetooth).
+
+## Teknologi
+
+Satu file HTML, CSS, dan JavaScript murni. Font Plus Jakarta Sans. Maskot digambar dengan SVG.
