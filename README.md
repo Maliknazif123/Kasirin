@@ -27,7 +27,7 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 - **Studio konten**: kartu rekap ala Wrapped plus caption + hashtag siap posting dari data jualan (bisa dibikinin AI).
 - **Struk estetik**: tampilan struk ala receipt dengan QR untuk pesan lagi lewat WhatsApp.
 - **Target harian**: progress bar omzet, ada perayaan kecil kalau tembus.
-- **Backup & pulihkan**: salin kode atau simpan file backup.
+- **Backup & pulihkan**: salin kode atau simpan file backup. Ada pengingat mingguan "Amanin data jualanmu" buat simpan ke Excel, karena Kasirin gratis tanpa server dan data cuma ada di HP.
 - **Gamifikasi**: streak harian dan badge pencapaian.
 - **Toko online tanpa website**: profil toko (foto, bio, alamat, jam buka, IG/TikTok, warna), foto produk, pilihan pembayaran (QRIS, GoPay, DANA, OVO, transfer, bayar di tempat). Satu link yang beneran bisa dibuka pembeli (data toko dikompres di dalam link, tanpa server), pesanan masuk lewat WhatsApp. Ada tombol bagikan ke WA dan kartu Story IG dengan QR.
 - **QRIS di kasir**: upload gambar QRIS, tunjukin ke pelanggan langsung dari layar kasir.
