@@ -15,8 +15,22 @@ android {
         versionName "1.0.0"
     }
 
+    signingConfigs {
+        release {
+            // Diisi otomatis di GitHub Actions kalau secret KEYSTORE_* ada.
+            // Di Android Studio pakai menu Build > Generate Signed App Bundle.
+            if (file('kasirin.jks').exists() && System.getenv('KEYSTORE_PASSWORD')) {
+                storeFile file('kasirin.jks')
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (signingConfigs.release.storeFile != null) signingConfig signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
         }
