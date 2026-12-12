@@ -4,10 +4,11 @@ Prototipe aplikasi kasir untuk UMKM anak muda: warung, kopi kekinian, thrift, ja
 
 Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 
-<p align="center"><img src="promo/01.png" width="15%"> <img src="promo/02.png" width="15%"> <img src="promo/03.png" width="15%"> <img src="promo/04.png" width="15%"> <img src="promo/05.png" width="15%"> <img src="promo/06.png" width="15%"></p>
+<p align="center"><img src="promo/01.png" width="13%"> <img src="promo/02.png" width="13%"> <img src="promo/03.png" width="13%"> <img src="promo/04.png" width="13%"> <img src="promo/05.png" width="13%"> <img src="promo/06.png" width="13%"> <img src="promo/07.png" width="13%"></p>
 
 ## Fitur
 
+- **Foto barang → langsung jadi Story**: ambil foto, pilih barang dan gaya (Ready hari ini, Menu baru, Promo, Tinggal dikit, Udah buka), Momo bikinin gambar Story 1080x1920 lengkap harga, nama toko, dan QR order. Sekali ketuk posting ke IG/WA (Web Share), caption otomatis disalin.
 - **Video tutorial ala Story** (45 detik) dengan suara Momo, jadi nggak perlu banyak baca.
 - **Mulai gampang**: layar sambutan pilih jenis usaha (kopi, warung, makanan, thrift, jastip), mulai dari nol atau pakai data contoh, tur singkat bareng Momo, dan misi pertama ala game.
 - **Kasir cepat**: ketuk barang atau ketik/ngomong santai ("jual 2 kopsu sama roti, bayar qris"). Bayar Tunai (kembalian otomatis), QRIS, GoPay, DANA, atau Kasbon. Struk dikirim lewat WhatsApp atau dicetak ke printer thermal Bluetooth 58mm (ESC/POS lewat Web Bluetooth).
