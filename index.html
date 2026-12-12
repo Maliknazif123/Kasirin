@@ -128,6 +128,52 @@ pre.struk{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:1
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-weight:700;z-index:9;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)}
 .toast button{color:var(--ye);font-weight:800;min-height:36px}
 .hide{display:none!important}
+#tut{position:fixed;inset:0;z-index:50;background:#140c08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
+#tut .stg{position:relative;width:min(100%,calc((100vh - 40px)*9/16),420px);aspect-ratio:9/16;max-height:calc(100vh - 24px);border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#ff5a36,#ff9b3d)}
+#tut .segs{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+#tut .segs i{flex:1;height:4px;border-radius:2px;background:rgb(255 255 255/.35);overflow:hidden}
+#tut .segs i b{display:block;height:100%;width:0;background:#fff}
+#tut .segs i.done b{width:100%}
+#tut .segs i.on b{animation:seg linear forwards}
+@keyframes seg{to{width:100%}}
+#tut.paused .segs i.on b,#tut.paused .sc *{animation-play-state:paused!important}
+#tut .bar{position:absolute;top:22px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;z-index:4}
+#tut .bar b{font-size:14px}
+#tut .bar span{display:flex;gap:6px}
+#tut .bar button{width:40px;height:40px;border-radius:50%;background:rgb(0 0 0/.25);color:#fff;display:grid;place-items:center}
+#tut .tap{position:absolute;inset:70px 0 0;display:grid;grid-template-columns:1fr 2fr;z-index:2}
+#tut .sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:74px 18px 22px}
+#tut .tcap{font-size:clamp(22px,6.4vw,30px);font-weight:800;line-height:1.15;text-align:center;letter-spacing:-.01em;margin-top:14px;text-wrap:balance;animation:up .5s ease-out both}
+#tut .vis{flex:1;width:100%;display:grid;place-items:center;min-height:0}
+#tut .ph{width:78%;max-width:260px;background:#fffaf4;color:#1d1410;border-radius:26px;padding:12px;box-shadow:0 20px 40px rgb(0 0 0/.25);font-size:14px;animation:up .5s ease-out both}
+#tut .ph .hd{background:#ff5a36;color:#fff;border-radius:14px;padding:8px 10px;font-weight:800;margin-bottom:8px}
+#tut .ph .in{border:2px solid #ff5a36;border-radius:12px;padding:8px 10px;font-weight:600;white-space:nowrap;overflow:hidden;min-height:38px}
+#tut .ph .in span{display:inline-block;overflow:hidden;vertical-align:bottom;white-space:nowrap;border-right:2px solid #1d1410;animation:type 1.6s steps(18) .4s both}
+@keyframes type{from{width:0}to{width:16ch}}
+#tut .ph .ch{display:flex;justify-content:space-between;background:#fff3c4;border-radius:10px;padding:7px 10px;margin-top:6px;font-weight:700;animation:pop .4s ease-out both}
+#tut .ph .gd{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#tut .ph .gd div{background:#fff;border:1px solid #f0e2d6;border-radius:12px;padding:8px;font-weight:700;min-height:54px;position:relative}
+#tut .ph .gd div.hit{animation:hit .5s ease-out 1s both}
+@keyframes hit{50%{transform:scale(.9);background:#ffe5dc}}
+#tut .ph .tot{font-size:24px;font-weight:800;margin:8px 0 4px;animation:pop .4s ease-out 1.4s both}
+#tut .ph .btnp{background:#ff5a36;color:#fff;border-radius:12px;padding:9px;text-align:center;font-weight:800;margin-top:6px;animation:pulse 1.2s ease-in-out 1.6s infinite}
+#tut .ph .wa{background:#1fae5b}
+@keyframes pulse{50%{transform:scale(1.05)}}
+#tut .ph .li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #f0e2d6;font-weight:700}
+#tut .ph .lo{color:#c2410c;animation:blink 1s steps(2) 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+#tut .ph .bars{display:flex;align-items:flex-end;gap:6px;height:110px}
+#tut .ph .bars i{flex:1;background:#ffd23f;border-radius:6px 6px 2px 2px;transform-origin:bottom;animation:grow .7s ease-out both}
+#tut .ph .bars i:last-child{background:#ff5a36}
+@keyframes grow{from{transform:scaleY(0)}}
+#tut .hand{position:absolute;width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.85);border:3px solid #1d1410;animation:tapme 1.4s ease-in-out .6s both}
+@keyframes tapme{0%{opacity:0;transform:translate(30px,40px)}40%{opacity:1;transform:none}55%{transform:scale(.8)}70%{transform:none}100%{opacity:1}}
+#tut .mo svg{width:min(200px,50vw);height:auto;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+#tut .end{display:grid;gap:8px;width:100%;margin-top:14px;animation:up .5s ease-out .6s both}
+#tut .end .btn{font-size:18px}
+@media(prefers-reduced-motion:reduce){#tut .sc *,#tut .ph *{animation:none!important}#tut .ph .in span{width:16ch}}
 .share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
 .share .btn{font-size:15px;padding:10px 8px}
 .clr{display:flex;gap:8px;flex-wrap:wrap}
@@ -944,7 +990,9 @@ document.addEventListener('click',e=>{
   if(d.edit){editProd(d.edit);return}
   if(d.editok){saveEdit(d.editok);return}
   if(d.del){const bt=b;if(bt.dataset.sure){S.prods=S.prods.filter(x=>x.id!==d.del);cart=cart.filter(c=>c.id!==d.del);save();closeDlg();refresh();toast('Barang dihapus')}else{bt.dataset.sure=1;bt.textContent='Yakin hapus?'}return}
-  if(b.id==='help'){startTour();return}
+  if(b.id==='help'){openDlg(`<h2 style="margin-top:0">Butuh bantuan?</h2><div style="display:grid;gap:8px"><button class="btn wide" data-tut="1">Tonton video tutorial (45 detik)</button><button class="btn ghost wide" data-tourgo="1">Tur langsung di aplikasi</button><button class="sm" data-close="1" style="min-height:44px">Tutup</button></div>`);return}
+  if(d.tut){closeDlg();playTut(false);return}
+  if(d.tourgo){closeDlg();startTour();return}
   if(b.id==='tgt'){targetDlg();return}
   if(d.tv!==undefined){if(+d.tv){$('tv').value=d.tv}else{S.target=0;save();closeDlg();renderTarget()}return}
   if(b.id==='tvok'){S.target=Math.max(0,+$('tv').value||0);save();closeDlg();renderTarget();toast(S.target?'Target '+rpS(S.target)+' dipasang!':'Target dihapus');return}
@@ -1074,7 +1122,7 @@ function showOnb(){ob={step:0,type:'kopi',name:'',wa:'',tpl:true};let el=$('onb'
 function renderOnb(){
   const el=$('onb');const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${i===ob.step?'on':''}"></i>`).join('')}</div>`;
   let h='';
-  if(ob.step===0)h=`<div class="big">${momo('yay')}</div><h1>Halo! Aku Momo.</h1><p>Aku bantu kamu nyatet jualan, ngitung untung, sampai nagih kasbon. Cuma butuh 30 detik buat siap-siap.</p><button class="btn go wide" data-ob="next">Yuk mulai</button>`;
+  if(ob.step===0)h=`<div class="big">${momo('yay')}</div><h1>Halo! Aku Momo.</h1><p>Aku bantu kamu nyatet jualan, ngitung untung, sampai nagih kasbon. Tonton videonya dulu, cuma 45 detik.</p><button class="btn go wide" id="playTut" style="display:flex;gap:10px;justify-content:center;align-items:center"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Tonton video tutorial</button><button class="skip" data-ob="next">Langsung mulai aja</button>`;
   if(ob.step===1)h=`<h1>Jualan apa nih?</h1><p>Biar Momo siapin daftar barang yang pas.</p><div class="pick">${Object.entries(TPL).map(([k,t])=>`<button data-obt="${k}" aria-pressed="${ob.type===k}"><b>${t.l}</b><span>${t.d}</span></button>`).join('')}</div><button class="btn go wide" data-ob="next">Lanjut</button>`;
   if(ob.step===2)h=`<h1>Kenalan sama tokomu</h1><div class="field"><label for="obn">Nama toko</label><input id="obn" value="${esc(ob.name)}" placeholder="Misal: Kopi Senja"></div><div class="field"><label for="obw">No. WhatsApp toko (boleh nanti)</label><input id="obw" type="tel" inputmode="tel" value="${esc(ob.wa)}" placeholder="0812..."></div><p class="sm" style="color:#fff;opacity:.9">Nomor WA dipakai buat link katalog, biar pesanan pembeli masuk ke kamu.</p><button class="btn go wide" data-ob="next">Lanjut</button>`;
   if(ob.step===3)h=`<h1>Mau mulai gimana?</h1>
@@ -1097,6 +1145,63 @@ document.addEventListener('click',e=>{
   if(d.ob==='back'){if(ob.step===2){ob.name=$('obn').value;ob.wa=$('obw').value}ob.step--;renderOnb();return}
   if(d.obgo){const c=$('obtpl');if(c)ob.tpl=c.checked;finishOnb(d.obgo);return}
 });
+
+/* Video tutorial ala Story */
+const TUT=[
+ {c:'Halo! Aku Momo. Yuk lihat cara pakai Kasirin.',v:'Halo! Aku Momo. Yuk lihat cara pakai Kasirin, cuma sebentar kok.',h:()=>`<div class="mo">${momo('yay')}</div>`},
+ {c:'Mau jualan? Ketik aja kayak lagi chat.',v:'Mau jualan? Ketik aja kayak lagi chat. Misalnya, jual dua kopi susu. Langsung masuk keranjang.',h:()=>`<div class="ph"><div class="hd">Kasir</div><div class="in"><span>jual 2 kopi susu</span></div><div class="ch" style="animation-delay:2.1s"><span>2 Kopi Susu</span><span>36rb</span></div><div class="ch" style="animation-delay:2.4s;background:#ffe5dc"><span>Total</span><span>Rp 36.000</span></div></div>`},
+ {c:'Atau ketuk barangnya, pilih bayar. Beres!',v:'Atau ketuk barangnya, terus pilih bayar pakai tunai, QRIS, atau e-wallet. Beres!',h:()=>`<div class="ph" style="position:relative"><div class="hd">Ketuk barangnya</div><div class="gd"><div class="hit">Es Teh<br>5rb</div><div>Roti<br>15rb</div><div>Matcha<br>20rb</div><div>Telur<br>2,5rb</div></div><div class="tot">Rp 5.000</div><div class="btnp">Bayar pakai QRIS</div><span class="hand" style="left:22%;top:34%"></span></div>`},
+ {c:'Struknya langsung kirim ke WhatsApp.',v:'Struknya cakep, dan bisa langsung dikirim ke WhatsApp pelanggan.',h:()=>`<div class="ph"><div style="text-align:center;font-weight:800;font-size:17px">Lunas!</div><div class="li"><span>2× Kopi Susu</span><span>36.000</span></div><div class="li"><span>1× Roti</span><span>15.000</span></div><div class="li" style="font-size:18px"><span>Total</span><span>51.000</span></div><div class="btnp wa">Kirim WA</div></div>`},
+ {c:'Stok berkurang sendiri. Momo ingetin kalau mau habis.',v:'Stok berkurang sendiri tiap ada yang kejual. Kalau mau habis, Momo yang ngingetin.',h:()=>`<div class="ph"><div class="hd">Stok</div><div class="li"><span>Kopi Susu</span><span>24</span></div><div class="li"><span>Es Teh</span><span>40</span></div><div class="li lo"><span>Air Mineral</span><span>Sisa 3!</span></div><div class="li"><span>Roti</span><span>12</span></div></div>`},
+ {c:'Ada yang ngutang? Tagih via WA sekali ketuk.',v:'Ada pelanggan yang ngutang? Catat di kasbon, terus tagih lewat WhatsApp sekali ketuk.',h:()=>`<div class="ph"><div class="hd">Kasbon</div><div class="li"><span>Mas Dimas</span><span style="color:#ff5a36">Rp 42.000</span></div><div class="btnp wa">Tagih via WA</div><div class="li" style="margin-top:6px"><span>Bu Rina</span><span style="color:#ff5a36">Rp 25.000</span></div></div>`},
+ {c:'Cek untung tiap hari, kejar targetmu.',v:'Cek omzet dan untung tiap hari. Pasang target, kalau tembus ada perayaan!',h:()=>`<div class="ph"><div class="hd">Laporan</div><div style="font-size:22px;font-weight:800">Rp 625.000</div><div class="bars">${[40,70,55,85,60,90,100].map((v,i)=>`<i style="height:${v}%;animation-delay:${.3+i*.12}s"></i>`).join('')}</div></div>`},
+ {c:'Punya toko online sendiri. Share ke IG & WA.',v:'Kamu juga punya toko online sendiri. Bagikan link-nya ke Instagram, TikTok, dan status WhatsApp. Pesanan langsung masuk.',h:()=>`<div class="ph" style="padding:0;overflow:hidden"><div style="height:56px;background:linear-gradient(135deg,#ff5a36,#ffb03a)"></div><div style="padding:0 12px 12px;margin-top:-26px"><div style="width:56px;height:56px;border-radius:50%;background:#ff5a36;border:3px solid #fffaf4;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px">K</div><b style="font-size:17px">Kopi Senja</b><div class="gd" style="margin-top:6px"><div>Kopi Susu<br>18rb</div><div>Matcha<br>20rb</div></div><div class="btnp wa">Pesan via WhatsApp</div></div></div>`},
+ {c:'Udah siap jualan? Gas!',v:'Udah siap jualan? Gas, bos!',h:(first)=>`<div class="mo">${momo('wow')}</div>`,end:true}
+];
+let tutI=0,tutTimer=null,tutSound=true,tutFirst=false,tutPaused=false,tutLeft=0,tutStart=0;
+const tutDur=i=>Math.max(4200,TUT[i].v.split(' ').length*430+900);
+function speak(t){try{if(!tutSound||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';const v=speechSynthesis.getVoices().find(x=>/^id/i.test(x.lang));if(v)u.voice=v;u.rate=1.05;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function playTut(first){
+  tutFirst=first;tutI=0;tutPaused=false;
+  let el=$('tut');if(!el){el=document.createElement('div');el.id='tut';document.body.appendChild(el)}
+  el.className='';el.innerHTML=`<div class="stg"><div class="segs">${TUT.map(()=>'<i><b></b></i>').join('')}</div>
+   <div class="bar"><b>Tutorial Kasirin</b><span><button id="tSnd" aria-label="Suara"></button><button id="tPause" aria-label="Jeda"></button><button id="tX" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></button></span></div>
+   <div class="sc" id="tSc"></div><div class="tap"><button aria-label="Sebelumnya" id="tPrev"></button><button aria-label="Berikutnya" id="tNext"></button></div></div>`;
+  updTutBtns();tutShow();
+}
+function updTutBtns(){
+  $('tSnd').innerHTML=tutSound?'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8a5 5 0 0 1 0 8" stroke="#fff" stroke-width="2" fill="none"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2"/></svg>';
+  $('tPause').innerHTML=tutPaused?'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="#fff"/></svg>';
+}
+function tutShow(){
+  clearTimeout(tutTimer);const sc=TUT[tutI],dur=tutDur(tutI);
+  document.querySelectorAll('#tut .segs i').forEach((x,i)=>{x.className=i<tutI?'done':i===tutI?'on':'';x.firstChild.style.animationDuration=dur+'ms'});
+  const segOn=document.querySelector('#tut .segs i.on b');if(segOn){segOn.style.animation='none';segOn.offsetHeight;segOn.style.animation=''}
+  $('tSc').innerHTML=`<div class="vis">${sc.h(tutFirst)}</div><div class="tcap">${esc(sc.c)}</div>${sc.end?`<div class="end"><button class="btn alt wide" id="tGo">${tutFirst?'Mulai sekarang':'Oke, siap!'}</button><button class="skip" id="tAgain" style="color:#fff;text-decoration:underline;min-height:44px">Ulang videonya</button></div>`:''}`;
+  speak(sc.v);
+  if(!sc.end){tutLeft=dur;tutStart=Date.now();if(!tutPaused)tutTimer=setTimeout(tutNext,dur)}
+}
+function tutNext(){if(tutI<TUT.length-1){tutI++;tutShow()}}
+function tutPrev(){if(tutI>0){tutI--;tutShow()}}
+function tutClose(){clearTimeout(tutTimer);try{speechSynthesis.cancel()}catch(e){}const el=$('tut');if(el)el.remove();if(tutFirst&&ob.step===0){ob.step=1;renderOnb()}}
+function tutTogglePause(){
+  tutPaused=!tutPaused;$('tut').classList.toggle('paused',tutPaused);updTutBtns();
+  try{tutPaused?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}
+  if(TUT[tutI].end)return;
+  if(tutPaused){clearTimeout(tutTimer);tutLeft-=Date.now()-tutStart}else{tutStart=Date.now();tutTimer=setTimeout(tutNext,Math.max(300,tutLeft))}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#tut button,#playTut');if(!b)return;
+  if(b.id==='playTut'){playTut(true);return}
+  if(b.id==='tX'||b.id==='tGo')return tutClose();
+  if(b.id==='tAgain'){tutI=0;tutShow();return}
+  if(b.id==='tNext'){if(tutPaused)tutTogglePause();return tutNext()}
+  if(b.id==='tPrev'){if(tutPaused)tutTogglePause();return tutPrev()}
+  if(b.id==='tPause')return tutTogglePause();
+  if(b.id==='tSnd'){tutSound=!tutSound;updTutBtns();if(!tutSound){try{speechSynthesis.cancel()}catch(er){}}else speak(TUT[tutI].v);return}
+});
+document.addEventListener('keydown',e=>{if(!$('tut'))return;if(e.key==='ArrowRight')tutNext();if(e.key==='ArrowLeft')tutPrev();if(e.key==='Escape')tutClose();if(e.key===' '){e.preventDefault();tutTogglePause()}});
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
 
 /* Tur */
 const TOUR=[

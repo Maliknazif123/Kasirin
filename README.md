@@ -6,6 +6,7 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 
 ## Fitur
 
+- **Video tutorial ala Story** (45 detik) dengan suara Momo, jadi nggak perlu banyak baca.
 - **Mulai gampang**: layar sambutan pilih jenis usaha (kopi, warung, makanan, thrift, jastip), mulai dari nol atau pakai data contoh, tur singkat bareng Momo, dan misi pertama ala game.
 - **Kasir cepat**: ketuk barang atau ketik/ngomong santai ("jual 2 kopsu sama roti, bayar qris"). Bayar Tunai (kembalian otomatis), QRIS, GoPay, DANA, atau Kasbon. Struk dikirim lewat WhatsApp atau dicetak ke printer thermal Bluetooth 58mm (ESC/POS lewat Web Bluetooth).
 - **Asisten AI Momo**: paham singkatan dan salah ketik, bisa jawab "minggu ini paling laku apa?", kasih ide promo dan caption. Kalau AI tidak tersedia, ada parser sederhana sebagai cadangan.
