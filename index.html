@@ -70,7 +70,7 @@ h2{font-size:20px;margin:22px 0 10px}
 .pays button{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;min-height:44px}
 .pays button[aria-pressed=true]{border-color:var(--co);background:var(--co);color:#fff}
 .field{display:grid;gap:4px;margin:8px 0}
-.field label{font-size:14px;font-weight:700;color:var(--mut)}
+.field label:not(.btn){font-size:14px;font-weight:700;color:var(--mut)}
 .field input,.field select{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px;min-height:46px;width:100%}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
@@ -282,7 +282,7 @@ textarea{width:100%;border:2px solid var(--line);background:var(--bg);color:var(
 #onb .pick button b{display:block;font-size:17px}
 #onb .pick button span{font-size:14px;opacity:.9}
 #onb .pick button[aria-pressed=true]{background:#fff;color:#1d1410;border-color:var(--ye)}
-#onb .field label{color:#fff;opacity:.9}
+#onb .field label:not(.btn){color:#fff;opacity:.9}
 #onb .field input{background:#fff;color:#1d1410;border-color:#fff}
 #onb .go{background:var(--ye);color:#1d1410}
 #onb .skip{background:none;color:#fff;text-decoration:underline;min-height:44px}
@@ -314,6 +314,7 @@ textarea{width:100%;border:2px solid var(--line);background:var(--bg);color:var(
 body.compact .snapcta{padding:8px;min-height:40px;font-size:14px}
 .free{display:inline-block;background:#ffd23f;color:#1d1410;font-weight:800;font-size:13px;letter-spacing:.02em;border-radius:99px;padding:6px 12px;margin-bottom:8px;transform:rotate(-2deg)}
 .card.invite{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#ffd23f;color:#1d1410;border-color:#1d1410}.card.invite .sm{color:#4a3a30}.card.invite .btn{flex:none}
+.lbl{display:block;font-weight:700;font-size:14px;color:var(--mut);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -365,7 +366,7 @@ body.compact .snapcta{padding:8px;min-height:40px;font-size:14px}
       <div class="field"><label for="ps">Stok awal</label><input id="ps" type="number" inputmode="numeric" min="0" value="10"></div>
       <div class="field"><label for="pmin">Ingatkan kalau sisa</label><input id="pmin" type="number" inputmode="numeric" min="0" value="5"></div>
     </div>
-    <div class="field"><label for="pimg">Foto barang (bisa langsung foto pakai kamera)</label><input id="pimg" type="file" accept="image/*"></div>
+    <div class="field"><span class="lbl">Foto barang</span><div class="two"><label class="btn snapPick" for="pcam" style="font-size:15px;padding:10px">📷 Ambil foto</label><label class="btn alt snapPick" for="pimg" style="font-size:15px;padding:10px">🖼️ Galeri</label></div><input id="pcam" type="file" accept="image/*" capture="environment" class="hide"><input id="pimg" type="file" accept="image/*" class="hide"><div class="sm" id="pimgInfo" style="margin-top:4px"></div></div>
     <div class="field"><label for="pbc">Barcode (opsional, buat barang pabrikan)</label><div style="display:flex;gap:6px"><input id="pbc" inputmode="numeric" placeholder="Misal: 8998866200301"><button type="button" class="btn ghost" data-scanto="pbc" style="padding:10px 12px">Scan</button></div></div>
     <button class="btn wide" type="submit">Simpan barang</button>
   </form>
@@ -1164,8 +1165,8 @@ document.addEventListener('change',async e=>{
 });
 $('addProd').addEventListener('submit',async e=>{e.preventDefault();
   const p={id:'p'+uid(),n:$('pn').value.trim(),p:+$('pp').value||0,m:+$('pm').value||0,s:+$('ps').value||0,min:+$('pmin').value||0,al:[],c:COLORS[S.prods.length%COLORS.length]};
-  if(!p.n)return;if($('pbc').value.trim())p.bc=$('pbc').value.trim();const f=$('pimg').files&&$('pimg').files[0];if(f){try{p.img=await readImg(f,320,.75,true)}catch(er){toast('Fotonya gagal dibaca')}}
-  S.prods.push(p);S.mis.prod=1;save();e.target.reset();$('ps').value=10;$('pmin').value=5;refresh();toast(p.n+' udah ditambah')});
+  if(!p.n)return;if($('pbc').value.trim())p.bc=$('pbc').value.trim();const f=($('pcam').files&&$('pcam').files[0])||($('pimg').files&&$('pimg').files[0]);if(f){try{p.img=await readImg(f,320,.75,true)}catch(er){toast('Fotonya gagal dibaca')}}
+  S.prods.push(p);S.mis.prod=1;save();e.target.reset();$('ps').value=10;$('pmin').value=5;$('pimgInfo').textContent='';refresh();toast(p.n+' udah ditambah')});
 $('addDebt').addEventListener('submit',e=>{e.preventDefault();
   const n=$('dn').value.trim(),a=+$('da').value;if(!n||!a)return;
   let d=S.debts.find(x=>x.n.toLowerCase()===n.toLowerCase());if(!d){d={id:uid(),n,ph:'',log:[]};S.debts.push(d)}
@@ -1300,7 +1301,7 @@ function snapDlg(){
   if(!SN.pid&&ps[0])SN.pid=ps[0].id;
   if(!SN.img){const p=prodOf(SN.pid);if(p&&p.img)SN.img=p.img}
   openDlg(`<h2 style="margin:0 0 4px">Foto barang, jadi Story</h2><p class="sm" style="margin:0 0 12px">Pilih foto, pilih gaya, langsung posting ke IG atau status WA.</p>
-  <label class="btn wide snapPick" for="snapF">${SN.img?'Ganti foto':'Ambil / pilih foto'}</label><input id="snapF" type="file" accept="image/*" class="hide">
+  <div class="two"><label class="btn snapPick" for="snapC">📷 ${SN.img?'Foto ulang':'Ambil foto'}</label><label class="btn alt snapPick" for="snapF">🖼️ Galeri</label></div><input id="snapC" type="file" accept="image/*" capture="environment" class="hide"><input id="snapF" type="file" accept="image/*" class="hide">
   ${ps.length?`<div class="sm" style="margin:12px 0 6px">Barangnya</div><div class="chips">${ps.map(p=>`<button class="chip2" data-snp="${p.id}" aria-pressed="${SN.pid===p.id}">${esc(p.n)}</button>`).join('')}</div>`:''}
   <div class="sm" style="margin:12px 0 6px">Gaya</div><div class="chips">${Object.entries(SNT).map(([k,v])=>`<button class="chip2" data-snt="${k}" aria-pressed="${SN.t===k}">${v.e} ${v.h[0]+v.h.slice(1).toLowerCase()}</button>`).join('')}</div>
   <div class="snapPrev" id="snapPrev"><p class="sm">Lagi bikin...</p></div>
@@ -1372,7 +1373,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.id==='snapShare'){snapOut(true);return}
   if(b.id==='snapSave'){snapOut(false);return}
 });
-document.addEventListener('change',async e=>{if(e.target.id!=='snapF')return;const f=e.target.files&&e.target.files[0];if(!f)return;
+document.addEventListener('change',e=>{if((e.target.id==='pcam'||e.target.id==='pimg')&&e.target.files[0]){const o=e.target.id==='pcam'?'pimg':'pcam';$(o).value='';$('pimgInfo').textContent='Foto siap: '+e.target.files[0].name}});
+document.addEventListener('change',async e=>{if(e.target.id!=='snapF'&&e.target.id!=='snapC')return;const f=e.target.files&&e.target.files[0];if(!f)return;
   try{SN.img=await readImg(f,1080,.88,true);SN.own=true;snapDlg()}catch(er){toast('Fotonya gagal dibaca, coba foto lain')}});
 
 /* Ajak sesama UMKM */
