@@ -6,6 +6,9 @@ on:
     paths: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,3 +42,11 @@ jobs:
         with:
           name: kasirin-release-aab
           path: android/app/build/outputs/bundle/release/*.aab
+      - name: Taruh APK di halaman Releases (buat tes di HP)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk kasirin-tes.apk
+          gh release delete android-tes --yes --cleanup-tag || true
+          gh release create android-tes kasirin-tes.apk --prerelease --title "Kasirin Android (versi tes)" --notes "APK tes otomatis dari commit ${GITHUB_SHA::7}. Download di HP Android, izinkan instal dari sumber tidak dikenal, lalu buka. Untuk Play Store tetap pakai AAB yang ditandatangani (lihat android/README.md)."
