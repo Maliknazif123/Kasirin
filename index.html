@@ -386,6 +386,25 @@ nav a[aria-current=page]{background:var(--co);color:#fff;box-shadow:inset 0 0 0 
 main section:not(.hide)>*{animation:rise .38s cubic-bezier(.2,.8,.2,1) both}
 main section:not(.hide)>*:nth-child(2){animation-delay:.04s}main section:not(.hide)>*:nth-child(3){animation-delay:.08s}main section:not(.hide)>*:nth-child(4){animation-delay:.12s}main section:not(.hide)>*:nth-child(n+5){animation-delay:.16s}
 @media (prefers-reduced-motion:reduce){main section:not(.hide)>*{animation:none}}
+
+/* v15: lebih lega */
+.hint:empty{display:none}
+.hero{margin-top:6px}.hero svg{width:76px;height:72px}.bub{margin-bottom:8px}
+#deco{display:none!important}
+.tdy{margin-bottom:2px}
+.nudge.slim{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:18px}
+.fab{position:fixed;z-index:6;right:max(16px,calc(50vw - 264px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:auto;margin:0;padding:12px 18px;border-radius:99px;font-size:16px}
+body:has(#v-kasir.hide) .fab,body:has(#cart:not(.hide)) .fab,body:has(dialog[open]) .fab{display:none!important}
+#v-laporan .tgt{background:var(--ye2);color:var(--ink);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--hs);margin:12px 0 0}
+#v-laporan .tgt .pg{background:rgb(0 0 0/.1)}#v-laporan .tgt .pg i{background:var(--co)}
+.fold{margin-top:16px;border:2px solid var(--edge);border-radius:22px;background:var(--card);box-shadow:4px 4px 0 var(--hs)}
+.fold>summary{list-style:none;padding:14px 16px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:52px}
+.fold>summary::-webkit-details-marker,.more>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font-size:24px;line-height:1;color:var(--co)}.fold[open]>summary::after{content:"−"}
+.fold>.in{padding:0 14px 14px}.fold>.in>h2:first-child{margin-top:0}
+.fold .card,.fold .bdg{box-shadow:none;border:1px solid var(--line)}
+.more>summary{list-style:none;cursor:pointer;font-weight:700;font-size:14px;color:var(--mut);text-align:center;padding:10px 0 2px;min-height:40px}
+.more>summary::after{content:" ▾"}.more[open]>summary::after{content:" ▴"}
 </style>
 </head>
 <body>
@@ -397,8 +416,6 @@ main section:not(.hide)>*:nth-child(2){animation-delay:.04s}main section:not(.hi
   </div>
   <div class="hero"><span id="mascot"></span><div class="bub" id="bubble">Halo, bos! Siap jualan?</div></div>
   <div class="tdy" id="tdy"></div>
-  <button class="tgt" id="tgt"></button>
-  <button class="snapcta hide" id="snap"><span>📸</span> Foto barang → jadi Story</button>
   <div class="deco" id="deco"></div>
 </header>
 <main>
@@ -417,8 +434,8 @@ main section:not(.hide)>*:nth-child(2){animation-delay:.04s}main section:not(.hi
     <button>minggu ini paling laku apa?</button>
     <button>stok apa yang mau habis?</button>
   </div>
-  <p class="sm" id="aiNote" style="margin:4px 2px 0">Mode biasa: Momo ngerti kalimat sederhana.</p>
-  <div class="kh"><h2>Ketuk barangnya</h2><button class="chip" id="cmp" aria-pressed="false">Mode ringkas</button></div>
+  <p class="sm hide" id="aiNote" style="margin:4px 2px 0">Mode biasa: Momo ngerti kalimat sederhana.</p>
+  <div class="kh"><h2>Ketuk barangnya</h2><button class="chip hide" id="cmp" aria-pressed="false">Mode ringkas</button></div>
   <div class="grid" id="prods"></div>
   <div class="cart hide" id="cart"></div>
 </section>
@@ -466,24 +483,27 @@ main section:not(.hide)>*:nth-child(2){animation-delay:.04s}main section:not(.hi
     <div class="seg" role="group" aria-label="Periode"><button data-per="1" aria-pressed="true">Hari ini</button><button data-per="7" aria-pressed="false">7 hari</button></div>
   </div>
   <div class="stats" id="stats"></div>
+  <button class="tgt" id="tgt"></button>
   <div class="two" style="margin-top:12px"><button class="btn ghost" id="addExp">Catat pengeluaran</button><button class="btn ghost" id="xls">Ekspor ke Excel</button></div>
   <p class="sm" id="bakInfo" style="margin:6px 0 0"></p>
-  <button class="btn alt wide" id="openWrap" style="margin-top:8px">Studio konten: kartu rekap &amp; caption</button>
-  <h2>Pengeluaran</h2><div class="card exl" id="expList"></div>
   <h2>Paling laku</h2><div class="card" id="top"></div>
   <h2>Omzet 7 hari terakhir</h2><div class="card"><div class="cols" id="days"></div></div>
+  <div class="kh"><h2>Riwayat transaksi</h2><div class="seg" role="group" aria-label="Status"><button data-hf="all" aria-pressed="true">Semua</button><button data-hf="ok" aria-pressed="false">Lunas</button><button data-hf="no" aria-pressed="false">Belum</button></div></div><div class="card" id="hist"></div>
+  <details class="fold"><summary>📊 Detail lainnya</summary><div class="in">
+  <h2>Pengeluaran</h2><div class="card exl" id="expList"></div>
   <h2>Cara bayar pelanggan</h2><div class="card" id="payBars"></div>
   <h2>Pencapaian</h2><div class="badges" id="badges"></div>
-  <div class="kh"><h2>Riwayat transaksi</h2><div class="seg" role="group" aria-label="Status"><button data-hf="all" aria-pressed="true">Semua</button><button data-hf="ok" aria-pressed="false">Lunas</button><button data-hf="no" aria-pressed="false">Belum</button></div></div><div class="card" id="hist"></div>
-  <h2>Pengaturan</h2>
+  </div></details>
+  <details class="fold"><summary>⚙️ Pengaturan &amp; backup</summary><div class="in">
   <div class="card">
     <div class="field"><label for="own">Nama kamu (buat sapaan Momo)</label><input id="own" placeholder="Misal: Bayu"></div>
     <div id="tgls"></div>
   </div>
-  <h2>Data kamu</h2>
+  <h2 style="font-size:17px">Data kamu</h2>
   <div class="card"><p class="sm" style="margin-top:0">Data cuma tersimpan di HP ini. Backup rutin biar aman pas ganti HP.</p>
   <div class="two"><button class="btn ghost" id="bk">Backup</button><button class="btn ghost" id="rs">Pulihkan</button></div>
   <button class="sm" id="reset" style="margin-top:8px;min-height:40px;text-decoration:underline">Ulang dari awal</button></div>
+  </div></details>
 </section>
 
 <section id="v-katalog" class="hide">
@@ -492,16 +512,19 @@ main section:not(.hide)>*:nth-child(2){animation-delay:.04s}main section:not(.hi
   <div class="card">
     <div class="row" style="justify-content:flex-start;gap:12px"><button type="button" id="miniAvB" aria-label="Ganti foto profil" style="position:relative;padding:0"><span id="miniAv"></span><span style="position:absolute;right:-4px;bottom:-4px;background:var(--yl,#ffd23f);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px">📷</span></button><div><b id="miniName" style="font-size:19px"></b><div class="sm" id="linkInfo">Lagi nyiapin link...</div></div></div>
     <div class="share">
+      <a class="btn wa" id="waShare" href="#" target="_blank" rel="noopener">Bagikan ke WA</a>
+      <button class="btn" id="snap2">📸 Bikin Story</button>
+    </div>
+    <details class="more"><summary>Lainnya</summary><div class="share" style="margin-top:8px">
       <button class="btn alt" id="copyLink">Salin link bio</button>
       <button class="btn ghost" id="shortLink">✂️ Link pendek</button>
-      <a class="btn wa" id="waShare" href="#" target="_blank" rel="noopener">Bagikan ke WA</a>
-      <button class="btn" id="snap2">📸 Story dari foto</button>
       <button class="btn alt" id="storyCard">Kartu menu + QR</button>
+      <button class="btn ghost" id="openWrap">Kartu rekap jualan</button>
       <a class="btn ghost" id="openShop" href="#" target="_blank" rel="noopener">Lihat sebagai pembeli</a>
-    </div>
+    </div></details>
   </div>
   <div class="card invite"><div><b>Kasirin gratis 100% buat UMKM</b><div class="sm" style="margin-top:2px">Ajak teman jualanmu biar ikut laris 🫶</div></div><button class="btn alt" id="invite">Ajak</button></div>
-  <h2>Profil toko</h2>
+  <details class="fold" id="fProfil"><summary>🏪 Profil toko</summary><div class="in">
   <div class="card">
     <span class="lbl" style="font-weight:700">Foto profil / logo toko</span>
     <div class="pfedit" style="margin:6px 0 4px"><span id="phPrev"></span><div><div class="two"><button type="button" class="btn" id="camLogo" style="font-size:15px;padding:10px">📷 Kamera</button><label class="btn alt" for="sph" style="font-size:15px;padding:10px">🖼️ Galeri</label></div><button type="button" class="sm hide" id="delLogo" style="min-height:36px;text-decoration:underline">Hapus foto</button></div></div>
@@ -517,7 +540,8 @@ main section:not(.hide)>*:nth-child(2){animation-delay:.04s}main section:not(.hi
     <div class="two"><div class="field"><label for="si">Instagram</label><input id="si" data-sf="i" placeholder="namatoko" autocapitalize="off"></div><div class="field"><label for="stt">TikTok</label><input id="stt" data-sf="t" placeholder="namatoko" autocapitalize="off"></div></div>
     <div class="field"><label>Warna toko</label><div class="clr" id="clr"></div></div>
   </div>
-  <h2>Pembayaran</h2>
+  </div></details>
+  <details class="fold"><summary>💳 Pembayaran &amp; QRIS</summary><div class="in">
   <div class="card">
     <p class="sm" style="margin-top:0">Pilih yang kamu terima. Pembeli bisa milih pas pesan.</p>
     <div class="pays" id="pms"></div>
@@ -528,12 +552,15 @@ main section:not(.hide)>*:nth-child(2){animation-delay:.04s}main section:not(.hi
     <p class="sm" style="margin:0">Foto stiker QRIS dari bank/e-wallet kamu. Habis pembeli pesan lewat link, tinggal kirim QRIS-nya ke chat mereka.</p>
     <p class="sm" style="margin:6px 0 0">QRIS bisa kamu tunjukin ke pelanggan langsung dari kasir.</p>
   </div>
-  <h2>Tampilan buat pembeli</h2>
+  </div></details>
+  <details class="fold"><summary>👀 Tampilan buat pembeli</summary><div class="in">
   <div id="shop"></div>
+  </div></details>
 </section>
 </main>
 </div>
 
+<button class="snapcta fab hide" id="snap" aria-label="Foto barang jadi Story"><span>📸</span> Story</button>
 <nav><div id="nav"></div></nav>
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
@@ -716,9 +743,9 @@ function renderCart(){
 function updKem(){const k=$('kem');if(!k)return;const tot=cart.reduce((a,c)=>a+c.q*prodOf(c.id).p,0);const v=+$('cash').value;
   k.textContent=!v?'':v<tot?'Kurang '+rp(tot-v):'Kembalian '+rp(v-tot)}
 function renderHints(){
-  const p=S.prods;if(!p.length){$('hints').innerHTML='';return}
+  const p=S.prods;if(!p.length||S.tx.length>=10){$('hints').innerHTML='';return}
   const a=p[0].n.toLowerCase(),b=(p[1]||p[0]).n.toLowerCase(),c=(p[2]||p[0]).n.toLowerCase();
-  $('hints').innerHTML=[`jual 2 ${a}, 1 ${b}`,`3 ${c} dan 1 ${a}, bayar qris`,'keluar 20rb beli plastik','minggu ini paling laku apa?','stok apa yang mau habis?'].map(t=>`<button>${esc(t)}</button>`).join('');
+  $('hints').innerHTML=[`jual 2 ${a}, 1 ${b}`,`3 ${c} dan 1 ${a}, bayar qris`,'hari ini untung berapa?'].map(t=>`<button>${esc(t)}</button>`).join('');
 }
 function renderKasir(){renderNudge();renderMisi();renderHints();renderProds();renderCart()}
 
@@ -1105,6 +1132,7 @@ function renderKatalog(){
   $('clr').innerHTML=KCOL.map(c=>`<button data-k="${c}" style="background:${c}" aria-pressed="${st.k===c}" aria-label="Warna ${c}"></button>`).join('');
   $('pms').innerHTML=PM.map(([k,l])=>`<button data-pm="${k}" aria-pressed="${st.pay.includes(k)}">${l}</button>`).join('');
   const av=`<span class="av" style="--k:${st.k}">${st.ph?`<img src="${st.ph}" alt="">`:initial(st.name)}</span>`;
+  if(!st.wa&&!window._fpo){window._fpo=1;$('fProfil').open=true}
   $('phPrev').innerHTML=av;$('miniAv').innerHTML=av;$('miniName').textContent=st.name;$('delLogo').classList.toggle('hide',!st.ph);
   document.querySelectorAll('[data-rlogo]').forEach(x=>x.setAttribute('aria-pressed',String((S.set.rlogo||'toko')===x.dataset.rlogo)));$('rbrandSw').setAttribute('aria-pressed',String(S.set.rbrand!==false));
   $('sendQris').classList.toggle('hide',!st.qris);$('qrPrev').innerHTML=`<span class="qrp">${st.qris?`<img src="${st.qris}" alt="QRIS">`:'Belum ada'}</span>`;
@@ -1560,8 +1588,7 @@ function renderBakInfo(){const el=$('bakInfo');if(el)el.textContent=S.bak?`💾 
 function renderNudge(){
   const el=$('nudge');if(!el)return;const now=Date.now();
   const due=S.onb&&S.tx.length>=5&&(!S.bak||now-S.bak>7*864e5)&&!(S.bakSnz>now);
-  el.innerHTML=due?`<div class="nudge"><div class="row" style="align-items:flex-start;gap:10px"><span style="font-size:28px;line-height:1">💾</span><div style="flex:1"><b>Amanin data jualanmu</b><div class="sm" style="margin-top:2px">Kasirin <b>gratis 100%</b> dan tanpa server, jadi data cuma ada di HP ini. ${S.bak?'Terakhir disimpan '+agoTxt(S.bak)+'.':'Belum pernah disimpan.'} Simpan ke Excel biar nggak hilang kalau HP rusak atau ganti HP.</div></div></div>
-   <div class="two" style="margin-top:10px"><button class="btn" id="xls2">Simpan Excel</button><button class="btn ghost" id="bakLater">Nanti aja</button></div></div>`:'';
+  el.innerHTML=due?`<div class="nudge slim"><span style="font-size:22px">💾</span><div style="flex:1;font-weight:700;font-size:14px;line-height:1.25">Data cuma ada di HP ini.<span class="sm" style="display:block;font-weight:600">${S.bak?'Terakhir disimpan '+agoTxt(S.bak):'Belum pernah disimpan'}</span></div><button class="btn" id="xls2" style="padding:8px 12px;font-size:14px;min-height:40px">Simpan</button><button id="bakLater" aria-label="Nanti aja" style="min-width:36px;min-height:40px;font-weight:800;font-size:18px">✕</button></div>`:'';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='xls2'){exportXLS(b);return}
@@ -1701,10 +1728,10 @@ try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
 const TOUR=[
   ['say','Ketik kayak lagi ngobrol, misal "jual 2 kopi susu, bayar qris". Momo yang masukin ke keranjang. Bisa juga nanya "hari ini untung berapa?"'],
   ['prods','Atau ketuk barangnya langsung. Abis itu pilih cara bayar dan struk bisa dikirim lewat WA.'],
-  ['tgt','Pasang target omzet harian di sini. Kalau tembus, ada perayaan kecil dari Momo.'],
+  ['snap','Foto barangmu, langsung jadi Story IG atau status WA lengkap sama harga dan QR. Ini senjata promosi gratismu!'],
   ['nav-stok','Stok berkurang sendiri tiap ada yang kejual. Aku ingetin kalau barang mau habis. Barang baru juga ditambah di sini.'],
   ['nav-kasbon','Ada yang ngutang? Catat di sini, terus tagih lewat WA cukup sekali ketuk.'],
-  ['nav-laporan','Cek omzet dan untung, terus buka Studio konten buat kartu rekap dan caption siap posting. Jangan lupa backup data di sini.'],
+  ['nav-laporan','Cek omzet, untung, dan pasang target harian. Pengaturan dan backup ada di bagian bawah.'],
   ['nav-katalog','Toko online kamu: pasang foto warung, QRIS, terus bagikan link-nya ke bio IG, TikTok, atau status WA. Pesanan langsung masuk ke WA.'],
   ['misi','Kerjain misi pertama ini biar cepet jago. Kalau lupa caranya, ketuk tombol ? di atas buat ulang tutorial ini.']
 ];
