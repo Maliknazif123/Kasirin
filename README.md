@@ -17,7 +17,8 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 - **Target harian**: progress bar omzet, ada perayaan kecil kalau tembus.
 - **Backup & pulihkan**: salin kode atau simpan file backup.
 - **Gamifikasi**: streak harian dan badge pencapaian.
-- **Katalog online**: tampilan menu untuk pembeli, pesanan masuk lewat WhatsApp.
+- **Toko online tanpa website**: profil toko (foto, bio, alamat, jam buka, IG/TikTok, warna), foto produk, pilihan pembayaran (QRIS, GoPay, DANA, OVO, transfer, bayar di tempat). Satu link yang beneran bisa dibuka pembeli (data toko dikompres di dalam link, tanpa server), pesanan masuk lewat WhatsApp. Ada tombol bagikan ke WA dan kartu Story IG dengan QR.
+- **QRIS di kasir**: upload gambar QRIS, tunjukin ke pelanggan langsung dari layar kasir.
 - Mode gelap otomatis mengikuti setelan HP.
 
 ## Coba langsung
