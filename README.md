@@ -16,12 +16,18 @@ Semua jalan di browser HP, tanpa server. Datanya tersimpan di HP (localStorage).
 - **Katalog online**: tampilan menu untuk pembeli, pesanan masuk lewat WhatsApp.
 - Mode gelap otomatis mengikuti setelan HP.
 
-## Cara mencoba
+## Coba langsung
+
+Demo: https://maliknazif123.github.io/kasirin/
+
+Buka di Chrome HP, lalu ketuk **Pasang di HP** (atau menu ⋮ → Instal aplikasi) supaya Kasirin muncul di layar utama dan tetap jalan offline.
+
+## Cara mencoba dari kode
 
 Buka `index.html` di browser (paling pas di Chrome HP). Data awal adalah contoh, bisa dikosongkan dari tab Laporan.
 
-Catatan: fitur AI dan mic memakai kemampuan halaman artifact Claude, jadi aktif saat dibuka sebagai artifact. Printer Bluetooth butuh Chrome di Android/desktop dan halaman yang dibuka langsung (bukan di dalam iframe yang memblokir Bluetooth).
+Catatan: fitur AI dan mic memakai kemampuan halaman artifact Claude, jadi aktif saat dibuka sebagai artifact. Di link demo, Momo memakai mode biasa (parser kalimat sederhana). Printer Bluetooth butuh Chrome di Android/desktop dan halaman yang dibuka langsung (bukan di dalam iframe yang memblokir Bluetooth).
 
 ## Teknologi
 
-Satu file HTML, CSS, dan JavaScript murni. Font Plus Jakarta Sans. Maskot digambar dengan SVG.
+HTML, CSS, dan JavaScript murni dalam satu file, plus PWA (manifest + service worker) supaya bisa di-install dan offline. Font Plus Jakarta Sans. Maskot digambar dengan SVG.

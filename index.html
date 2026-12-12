@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kasirin kasir UMKM</title>
 <meta name="claude:search" content="Prototipe aplikasi kasir untuk warung, kedai kopi dan jualan online, dengan maskot bakpao bernama Momo. Pengguna mencatat penjualan dengan ketuk barang atau ketik santai, mengatur stok, mencatat kasbon dan menagih via WhatsApp, melihat laporan harian dan membuat kartu rekap omzet untuk Story. Tampilan mobile berwarna coral dan kuning dengan tulisan besar, mirip aplikasi point of sale.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff5a36">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -134,7 +138,7 @@ pre.struk{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:1
 <header>
   <div class="top">
     <div class="brand">Kasirin<small id="storeName">Warung Momo</small></div>
-    <span class="chip" id="streak"></span>
+    <span style="display:flex;gap:6px;align-items:center"><button class="chip hide" id="install">Pasang di HP</button><span class="chip" id="streak"></span></span>
   </div>
   <div class="hero"><span id="mascot"></span><div class="bub" id="bubble">Halo, bos! Siap jualan?</div></div>
 </header>
@@ -672,6 +676,13 @@ $('addDebt').addEventListener('submit',e=>{e.preventDefault();
   let d=S.debts.find(x=>x.n.toLowerCase()===n.toLowerCase());if(!d){d={id:uid(),n,ph:'',log:[]};S.debts.push(d)}
   if($('dp').value)d.ph=$('dp').value;d.log.push({t:Date.now(),a,note:$('dnote').value});save();e.target.reset();refresh();toast('Kasbon '+n+' dicatat')});
 window.addEventListener('hashchange',route);
+
+/* PWA: offline + pasang di HP */
+let instEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('install').classList.remove('hide')});
+$('install').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('install').classList.add('hide')});
+window.addEventListener('appinstalled',()=>{$('install').classList.add('hide');toast('Kasirin udah terpasang di HP!')});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* AI + dictation */
 let dict=null,listening=false;
