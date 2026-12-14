@@ -408,16 +408,71 @@ body:has(#v-kasir.hide) .fab,body:has(#cart:not(.hide)) .fab,body:has(dialog[ope
 .fold .card,.fold .bdg{box-shadow:none;border:1px solid var(--line)}
 .more>summary{list-style:none;cursor:pointer;font-weight:700;font-size:14px;color:var(--mut);text-align:center;padding:10px 0 2px;min-height:40px}
 .more>summary::after{content:" ▾"}.more[open]>summary::after{content:" ▴"}
+
+/* ===== v17: kalem & modern (garis tipis, bayangan lembut) ===== */
+:root{--edge:light-dark(#1d14101f,#ffffff1f);--soft:0 1px 0 light-dark(#1d14100d,#0000),0 10px 26px -14px light-dark(#1d141040,#000000aa)}
+body{background:var(--bg)}
+.card,.stat,.prod,.misi,.nudge,.bdg,.warnbox,.shop,.fold,.seg{border:1.5px solid var(--edge)!important;box-shadow:var(--soft)!important}
+.stat.big,.stat.net,.card.invite{border-color:transparent!important}
+.btn,.btn.ghost,.pays button[aria-pressed=true],.stp button,.hint button,.quick button,.prod .q,.chip{box-shadow:none!important}
+.btn{border:0!important}.btn.ghost{border:1.5px solid var(--edge)!important}
+.btn.wide:not(.ghost):not(.wa){box-shadow:0 10px 22px -10px #ff5a36aa!important}
+.btn:active,.prod:active{transform:scale(.97)!important}
+.ask{border:1.5px solid var(--edge)!important;box-shadow:var(--soft)!important}
+.chip{border:0!important}.prod .q{border:2px solid var(--card)!important}
+.pays button,.stp button,.hint button,.quick button,.field input,.field select{border-width:1.5px!important;border-color:var(--edge)!important}
+.field input:focus,.field select:focus{border-color:var(--co)!important;box-shadow:0 0 0 3px #ff5a3633!important}
+.cart{border:1.5px solid var(--edge)!important;box-shadow:0 -6px 30px -10px #00000055!important}
+dialog{border:0!important;box-shadow:0 30px 80px -20px #00000088!important}
+.toast{border:0!important;box-shadow:0 12px 30px -10px #00000088!important}
+nav{border:1.5px solid var(--edge)!important;box-shadow:0 12px 32px -12px #00000055!important}
+nav a[aria-current=page]{box-shadow:none!important}
+#snap{border:0!important;box-shadow:0 12px 26px -8px #00000066!important}
+h1{background:none!important;padding:0!important}
+header{border:0!important;box-shadow:none!important;padding-bottom:20px!important}
+header::before{display:none}
+header .top{align-items:center}
+#mascot{flex:none;line-height:0}#mascot svg{width:50px;height:48px;margin:-4px -2px 0 -6px;overflow:visible}
+.brand{flex:1;min-width:0}.brand #hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:21px}
+header .hero{display:none;margin:12px 0 0}header .hero.show{display:block}header .hero .bub{margin:0;box-shadow:0 8px 20px -10px #00000066;border:0;border-radius:18px}
+.tdy{display:block!important;margin:14px 0 0}
+.tdy div::before{content:none!important}.mh div{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;font-size:inherit;color:inherit;position:static}
+.mh{display:block!important;border:0!important;background:var(--card)!important;color:var(--ink)!important;border-radius:26px!important;padding:16px 18px 12px!important;box-shadow:0 16px 34px -16px #000000aa!important}
+.mh .l{display:flex!important;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--mut)}
+.mh .l button{font-size:13px;font-weight:700;color:var(--mut);min-height:32px}
+.mh .mrow{display:flex!important;justify-content:space-between;align-items:flex-end;gap:10px}
+.mh .v{display:block;font-size:clamp(30px,10vw,40px)!important;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:2px 0 6px}
+.mh .pills{display:flex!important;gap:6px;flex-wrap:wrap}
+.mh .pill{font-size:12.5px;font-weight:700;border-radius:99px;padding:4px 10px;background:light-dark(#e6f9ef,#16352a);color:light-dark(#0f7a45,#7ee0ad)}
+.mh .pill.neg{background:light-dark(#ffe9e4,#3b1d14);color:light-dark(#c2410c,#ffb08a)}
+.mh .pill.b{background:var(--ye2);color:light-dark(#7a5a00,#ffd23f)}
+.mh .spark{display:flex!important;gap:4px;align-items:flex-end;height:42px;flex:none}
+.mh .spark i{width:8px;border-radius:4px;background:light-dark(#ffd0c3,#5a2a1c)}.mh .spark i:last-child{background:var(--co)}
+.mh .mtg{display:block;width:100%;text-align:left;margin-top:10px;min-height:36px}
+.mh .mtg .bar{display:block;height:8px;border-radius:5px;background:light-dark(#f3ebe4,#3a2c24);overflow:hidden}.mh .mtg .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb03a,#ff5a36);border-radius:5px}
+.mh .mtg .tl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:5px}
+#v-laporan .tgt{box-shadow:var(--soft)!important;border:1.5px solid var(--edge)!important}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cats:empty{display:none}
+.cats button{flex:none;border-radius:99px;padding:8px 15px;font-weight:700;font-size:15px;background:var(--card);border:1.5px solid var(--edge);min-height:42px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prod{padding:10px!important;min-height:0!important;justify-content:flex-start!important;gap:6px}
+.prod .tile{display:grid;place-items:center;aspect-ratio:4/3;border-radius:16px;font-size:42px;line-height:1;background:color-mix(in srgb,var(--t) 20%,var(--card))}
+.prod .tile+.n .dot{display:none}
+.prod .n{font-size:15.5px;font-weight:700;padding-right:4px}
+.prod.pic{padding:0!important}.prod.pic .im{border-radius:0}
+.prod .plus{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:11px;background:var(--co);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;line-height:1}
+.prod[disabled] .plus{display:none}
+body.compact .prod .tile{display:none}body.compact .prod .tile+.n .dot{display:inline-block}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <div class="top">
-    <div class="brand"><span id="hello">Kasirin</span><small id="storeName">Warung Momo</small></div>
+    <span id="mascot"></span><div class="brand"><span id="hello">Kasirin</span><small id="storeName">Warung Momo</small></div>
     <span style="display:flex;gap:6px;align-items:center"><button class="chip hide" id="install">Pasang di HP</button><button class="chip" id="help" aria-label="Ulang tutorial">?</button><span class="chip" id="streak"></span></span>
   </div>
-  <div class="hero"><span id="mascot"></span><div class="bub" id="bubble">Halo, bos! Siap jualan?</div></div>
+  <div class="hero"><div class="bub" id="bubble">Halo, bos! Siap jualan?</div></div>
   <div class="tdy" id="tdy"></div>
   <div class="deco" id="deco"></div>
 </header>
@@ -439,6 +494,7 @@ body:has(#v-kasir.hide) .fab,body:has(#cart:not(.hide)) .fab,body:has(dialog[ope
   </div>
   <p class="sm hide" id="aiNote" style="margin:4px 2px 0">Mode biasa: Momo ngerti kalimat sederhana.</p>
   <div class="kh"><h2>Ketuk barangnya</h2><button class="chip hide" id="cmp" aria-pressed="false">Mode ringkas</button></div>
+  <div class="cats" id="cats"></div>
   <div class="grid" id="prods"></div>
   <div class="cart hide" id="cart"></div>
 </section>
@@ -655,7 +711,7 @@ const momo=(m='hi')=>{
 ${eyes}<ellipse cx="38" cy="66" rx="6" ry="4" fill="#ff9aa8"/><ellipse cx="82" cy="66" rx="6" ry="4" fill="#ff9aa8"/>${mouth}
 <path d="M18 74q-10 0-10 10" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M102 74q10-2 12-12" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/>
 ${acc}</svg>`};
-const say=(html,m='hi')=>{$('bubble').innerHTML=html;$('mascot').innerHTML=momo(m);const b=$('bubble');b.style.animation='none';b.offsetHeight;b.style.animation=''};
+let bubT=null;const say=(html,m='hi')=>{$('bubble').innerHTML=html;$('mascot').innerHTML=momo(m);const b=$('bubble');b.style.animation='none';b.offsetHeight;b.style.animation='';const h=document.querySelector('header .hero');if(h){h.classList.add('show');clearTimeout(bubT);bubT=setTimeout(()=>h.classList.remove('show'),7000)}};
 
 const ICON={
 kasir:'<path d="M4 7h16v12H4zM8 7V4h8v3M8 12h3M13 12h3M8 15h3M13 15h3" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
@@ -688,13 +744,21 @@ function sum(list){
 const debtBal=d=>d.log.reduce((a,l)=>a+l.a,0);
 const lows=()=>S.prods.filter(p=>p.s<=p.min);
 
+function spark7(){const o=[];for(let k=6;k>=0;k--){const a=new Date();a.setHours(0,0,0,0);a.setDate(a.getDate()-k);const b=a.getTime()+864e5;o.push(S.tx.filter(t=>t.t>=a.getTime()&&t.t<b).reduce((x,t)=>x+t.tot,0))}return o}
+function moneyCard(d,ex){
+  const sp=spark7(),mx=Math.max(1,...sp),lb=d.un-ex;
+  const tg=S.target?(()=>{const pc=Math.min(100,Math.round(d.om/S.target*100));return `<button class="mtg" id="tgt2"><span class="bar"><i style="width:${Math.max(2,pc)}%"></i></span><span class="tl"><span>🎯 ${pc>=100?'Target tembus!':'Target '+rpS(S.target)}</span><span>${pc}%</span></span></button>`})():`<button class="mtg" id="tgt2"><span class="tl"><span>🎯 Pasang target harian</span><span>›</span></span></button>`;
+  return `<div class="mh"><div class="l"><span>💸 Omzet hari ini</span><button data-goto="laporan">Laporan ›</button></div>
+  <div class="mrow"><div><b class="v">${rp(d.om)}</b><div class="pills"><span class="pill ${lb<0?'neg':''}">${lb<0?'▼':'▲'} Laba ${rpS(lb)}</span><span class="pill b">${d.n} transaksi</span></div></div>
+  <div class="spark" aria-label="Omzet 7 hari">${sp.map(v=>`<i style="height:${Math.max(8,Math.round(v/mx*100))}%"></i>`).join('')}</div></div>${tg}</div>`;
+}
 function hello(){const h=new Date().getHours();return h<11?'pagi':h<15?'siang':h<18?'sore':'malam'}
 const nick=()=>S.store.owner||'bos';
 function header(){
   $('storeName').textContent=S.store.name;
   $('hello').textContent=`Selamat ${hello()}, ${nick()}`;
   const d=sum(txIn(1)),ex=expIn(1);
-  $('tdy').innerHTML=S.onb&&S.prods.length?`<div>Omzet hari ini<b>${rpS(d.om)}</b></div><div>Laba bersih<b>${rpS(d.un-ex)}</b></div><div>Transaksi<b>${d.n}</b></div>`:'';
+  $('tdy').innerHTML=S.onb&&S.prods.length?moneyCard(d,ex):'';
   renderDeco();
   $('streak').innerHTML=flame+streak()+' hari';renderTarget();
   $('snap').classList.toggle('hide',!(S.onb&&S.prods.length));
@@ -710,13 +774,23 @@ function greet(){
 }
 
 /* KASIR */
+const EMO=[[/matcha|green tea/i,'🍵','m'],[/kopi|coffee|americano|latte|espresso|cappuc|kapal api|good ?day|luwak/i,'☕','m'],[/teh|tea|boba|thai/i,'🧋','m'],[/susu|milk|yakult|ultra/i,'🥛','m'],[/jus|juice|nutrisari|sirup|soda|cola|sprite|fanta|pocari|minum/i,'🧃','m'],[/air|aqua|mineral|le ?minerale/i,'💧','m'],[/es |ice|^es$/i,'🧊','m'],
+[/mie|indomie|bakmi|ramen|mi goreng|sarimi|supermi/i,'🍜','f'],[/nasi|rice|beras/i,'🍚','f'],[/ayam|chicken|bebek/i,'🍗','f'],[/bakso|soto|sop|sup/i,'🍲','f'],[/croissant|pastry/i,'🥐','f'],[/roti|bread|sandwich|toast/i,'🍞','f'],[/kue|cake|donat|donut|brownies|bolu/i,'🍰','f'],[/gorengan|tempe|tahu|bakwan|cireng|pisang goreng/i,'🍤','f'],[/pisang|banana/i,'🍌','f'],[/telur|egg/i,'🥚','f'],[/gula|garam|tepung/i,'🧂','f'],[/minyak|oil/i,'🫗','f'],[/snack|chiki|keripik|kerupuk|chitato|taro/i,'🍿','f'],[/coklat|chocolate|permen|candy/i,'🍫','f'],
+[/kaos|baju|kemeja|hoodie|jaket|dress|blouse|outer/i,'👕','x'],[/celana|jeans|rok/i,'👖','x'],[/sepatu|sneakers|sandal/i,'👟','x'],[/tas|bag|dompet/i,'👜','x'],[/topi|cap/i,'🧢','x'],[/sabun|sampo|shampoo|odol|pasta gigi|deterjen|rinso/i,'🧼','x'],[/rokok|surya|sampoerna|gudang garam/i,'🚬','x'],[/pulsa|kuota|token/i,'📱','x'],[/paket|jastip|titip/i,'📦','x']];
+function emo(n){for(const [r,e,c] of EMO)if(r.test(n))return [e,c];return ['🛍️','x']}
+const CATN={m:'🥤 Minuman',f:'🍽️ Makanan',x:'🛍️ Lainnya'};let pcat='all';
+function renderCats(){const el=$('cats');if(!el)return;const cs=[...new Set(S.prods.map(p=>emo(p.n)[1]))];
+  if(S.prods.length<6||cs.length<2){el.innerHTML='';pcat='all';return}
+  if(pcat!=='all'&&!cs.includes(pcat))pcat='all';
+  el.innerHTML=[['all','Semua'],...['m','f','x'].filter(c=>cs.includes(c)).map(c=>[c,CATN[c]])].map(([k,l])=>`<button data-pcat="${k}" aria-pressed="${pcat===k}">${l}</button>`).join('')}
 function renderProds(){
+  renderCats();
   if(!S.prods.length){$('prods').innerHTML=`<div class="card empty" style="grid-column:1/-1">${momo('hi').replace('<svg','<svg width="90" height="82"')}<p style="color:var(--ink);font-weight:700;margin:6px 0 10px">Belum ada barang nih. Tambah barang pertama kamu dulu yuk!</p><button class="btn" data-goadd="1">Tambah barang</button></div>`;return}
-  $('prods').innerHTML=S.prods.map(p=>{const q=inCart(p.id);const low=p.s<=p.min;
-    if(p.img)return `<button class="prod pic" data-add="${p.id}" ${p.s<=0?'disabled':''}>${q?`<span class="q">${q}</span>`:''}<span class="im"><img src="${p.img}" alt=""></span><span class="bd"><span class="n">${esc(p.n)}</span><span class="p">${rp(p.p)}</span><span class="s ${low?'low':''}">${p.s<=0?'Habis':low?'Sisa '+p.s+'!':'Stok '+p.s}</span></span></button>`;
-    return `<button class="prod" data-add="${p.id}" ${p.s<=0?'disabled':''}>${q?`<span class="q">${q}</span>`:''}
+  $('prods').innerHTML=S.prods.filter(p=>pcat==='all'||emo(p.n)[1]===pcat).map(p=>{const q=inCart(p.id);const low=p.s<=p.min;
+    if(p.img)return `<button class="prod pic" data-add="${p.id}" ${p.s<=0?'disabled':''}>${q?`<span class="q">${q}</span>`:''}<span class="im"><img src="${p.img}" alt=""></span><span class="bd"><span class="n">${esc(p.n)}</span><span class="p">${rp(p.p)}</span><span class="s ${low?'low':''}">${p.s<=0?'Habis':low?'Sisa '+p.s+'!':'Stok '+p.s}</span></span><span class="plus" aria-hidden="true">+</span></button>`;
+    return `<button class="prod" data-add="${p.id}" ${p.s<=0?'disabled':''}>${q?`<span class="q">${q}</span>`:''}<span class="tile" style="--t:${p.c}" aria-hidden="true">${emo(p.n)[0]}</span>
     <span class="n"><span class="dot" style="background:${p.c}"></span>${esc(p.n)}</span>
-    <span><span class="p">${rp(p.p)}</span><br><span class="s ${low?'low':''}">${p.s<=0?'Habis':low?'Sisa '+p.s+'!':'Stok '+p.s}</span></span></button>`}).join('');
+    <span><span class="p">${rp(p.p)}</span><br><span class="s ${low?'low':''}">${p.s<=0?'Habis':low?'Sisa '+p.s+'!':'Stok '+p.s}</span></span><span class="plus" aria-hidden="true">+</span></button>`}).join('');
 }
 function addCart(id,q=1,quiet){
   const p=prodOf(id);if(!p)return 0;const have=inCart(id);const can=Math.max(0,Math.min(q,p.s-have));
@@ -1217,7 +1291,7 @@ document.addEventListener('click',e=>{
   if(b.id==='help'){openDlg(`<h2 style="margin-top:0">Butuh bantuan?</h2><div style="display:grid;gap:8px"><button class="btn wide" data-tut="1">Tonton video tutorial (45 detik)</button><button class="btn ghost wide" data-tourgo="1">Tur langsung di aplikasi</button><button class="sm" data-close="1" style="min-height:44px">Tutup</button></div>`);return}
   if(d.tut){closeDlg();playTut(false);return}
   if(d.tourgo){closeDlg();startTour();return}
-  if(b.id==='tgt'){targetDlg();return}
+  if(b.id==='tgt'||b.id==='tgt2'){targetDlg();return}
   if(d.tv!==undefined){if(+d.tv){$('tv').value=d.tv}else{S.target=0;save();closeDlg();renderTarget()}return}
   if(b.id==='tvok'){S.target=Math.max(0,+$('tv').value||0);save();closeDlg();renderTarget();toast(S.target?'Target '+rpS(S.target)+' dipasang!':'Target dihapus');return}
   if(d.st){studio(d.st);return}
@@ -1932,9 +2006,11 @@ document.addEventListener('click',async e=>{
   if(b.id==='sendQris2'){sendQris(cart.reduce((a,c)=>a+c.q*prodOf(c.id).p,0));return}
 });
 
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pcat]');if(!b)return;pcat=b.dataset.pcat;renderProds()});
+
 const TK=new URLSearchParams(location.search).get('toko');
 if(TK)buyerMode(TK);
-else{route();greet();if(needOnb)showOnb()}
+else{route();greet();if(!/stok|habis|restok|kasbon|tagih|ngutang|backup|simpan|target/i.test($('bubble').textContent)){const h=document.querySelector('header .hero');if(h)h.classList.remove('show')}if(needOnb)showOnb()}
 }
 </script>
 </body>
